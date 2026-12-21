@@ -228,10 +228,11 @@ export class Game {
   // ---------- criação de entidades ----------
   makePlayer(x, y, hp) {
     const st = this.pstats;
+    const dgMax = B().dodge.charges + (this.hasLead('botina') ? 1 : 0);
     return {
       x, y, r: 0.32, dir: Math.PI / 4, hp: hp != null ? hp : st.hpMax, res: st.resourceMax,
-      cds: {}, basicCd: 0, iframes: 0, dead: false, deadT: 0,
-      dodge: { n: B().dodge.charges + (this.hasLead('botina') ? 1 : 0), t: 0, active: 0, dx: 0, dy: 0 },
+      cds: {}, cdMax: {}, basicCd: 0, iframes: 0, dead: false, deadT: 0,
+      dodge: { n: dgMax, max: dgMax, t: 0, active: 0, dx: 0, dy: 0 },
       dest: null, aim: { x: x + 1, y }, autoTarget: null, holdBasic: false,
       buffs: {}, heal: null, dots: [], rootT: 0, slowT: 0, slowPct: 0, speedBoostT: 0,
       walkT: 0, moving: false, basicHits: 0, hitFlash: 0,
@@ -318,7 +319,8 @@ export class Game {
   cmdSkill(slot) {
     const p = this.player; if (!p || p.dead) return false;
     const cl = DATA.classById[this.char.classe];
-    const def = slot === 'basic' ? cl.basic : cl.skills[slot];
+    const idx = typeof slot === 'string' && slot[0] === 'h' ? parseInt(slot.slice(1), 10) - 1 : (Number.isInteger(slot) ? slot : -1);
+    const def = slot === 'basic' ? cl.basic : cl.skills[idx];
     if (!def) return false;
     return this.castSkill(def, p.aim.x, p.aim.y);
   }
@@ -372,6 +374,7 @@ export class Game {
     if (def.id === 'rez_1' && this.hasLead('rosario_osso')) durBonus = b.legendary.rosarioDur;
     const speedMul = 1 + Math.max(-0.9, st.atkSpeedPct);
     p.cds[def.id] = cd / speedMul;
+    p.cdMax[def.id] = Math.max(0.05, cd / speedMul);
     if (cost > 0) p.res -= cost;
 
     const sx = p.x + Math.cos(dir) * 0.35, sy = p.y + Math.sin(dir) * 0.35;

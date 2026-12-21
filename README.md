@@ -51,10 +51,10 @@ src/render/              tiles, sprites, partículas, câmera
 src/ui/                  telas e HUD
 src/audio/               WebAudio (música, efeitos, ambiente)
 data/*.json              TODO o balanceamento e conteúdo
-tools/                   build, servidor, geradores de arte/áudio, simulação
+tools/                   build, servidor, geradores de arte, simulação
 tests/                   testes de lógica (node --test)
 docs/                    GDD e especificação
-assets/                  fontes (OFL), ícones (CC BY 3.0), arte e áudio próprios
+assets/                  fontes (OFL), ícones (CC BY 3.0) e arte própria (áudio é sintetizado em src/audio/)
 ```
 
 ## Desenvolvimento
@@ -63,7 +63,6 @@ node --test tests/*.test.mjs    # testes de lógica
 node tools/build.mjs            # valida data/ e monta dist/
 node tools/sim.mjs              # simulação de balanceamento
 python3 tools/gen_art.py        # gera arte (Pillow)
-python3 tools/gen_audio.py      # gera áudio (NumPy)
 ```
 
 ## Documentos

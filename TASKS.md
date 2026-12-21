@@ -19,10 +19,12 @@ Status: `[ ]` a fazer · `[~]` em andamento · `[x]` feito e verificado.
 - [x] Docs: `TASKS.md`, `DECISIONS.md`, `CHANGELOG.md`, `CREDITS.md`, `README.md`, `LICENSE`, `LICENSE-DOCS`, `docs/GDD.md`
 
 ## M1 — Protótipo jogável (1 classe, Vila Seca → Mula-sem-Cabeça)
-- [ ] Simulação DOM-free (`src/game.js`): estados cidade/masmorra, movimento e colisão, básico + habilidades, inimigos e IA, projéteis, loot no chão, XP/nível, Cinzas, morte/renascer, save/load
-- [ ] Render em canvas: tiles iso offscreen, sprites, partículas, câmera, feixes de loot
-- [ ] UI: HUD, criar personagem, cidade, inventário básico, morte
-- [ ] Teste de fumaça do laço completo no navegador
+- [x] Simulação DOM-free (`src/game.js`): estados cidade/masmorra, movimento e colisão, básico + habilidades, inimigos e IA, projéteis, loot no chão, XP/nível, Cinzas, morte/renascer, save/load
+- [x] Render em canvas: tiles iso offscreen, sprites, partículas, câmera, feixes de loot
+- [x] UI: HUD, criar personagem, cidade, inventário básico, morte
+- [x] Teste de fumaça do laço completo no navegador
+
+Evidência do M1 (navegador, Chromium via preview): chefe Mula-sem-Cabeça morto em 39,7 s → baú → escolha de lendário → item equipado; portal E → cidade; Ferreiro/Boticário/Benzedeira/Portal/Bilhetes; Dívida do Velho; respec; Covil Eterno (entrar, abandonar); Ajustes (sliders, teclas, exportar/importar); Créditos; final (Quitar a Dívida → epílogo → menu); morte → MORTO → Espaço → renascido (50% vida, −10% Cinzas, área recriada); nota, altar (+15% dano), descanso e Cofre (3 ondas, 5 pendentes).
 
 ## M2 — Todo o conteúdo
 - [ ] 3 classes e 15 habilidades, 2 ramos × 3 passivas, respec

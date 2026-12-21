@@ -30,3 +30,24 @@ Decisões tomadas durante a execução autônoma (Fase 2), além das D1–D6 da 
 ## D13 — Covil no save
 - `save_v1.slots` guarda os 3 espaços da campanha; `save_v1.covil` guarda um retrato do personagem em expedição no Covil Eterno (andar atual, melhor andar, modificador). Ao entrar no Covil a partir da campanha, o personagem é copiado para `covil`; ao sair, o andar atual é zerado e o melhor andar fica registrado no personagem.
 - O Covil não tem chefe: a última sala é a "sala do fim" (`type: "end"`), com baú raro ou melhor garantido.
+
+## D7 (revisado) — Áudio sintetizado em tempo real (WebAudio)
+- **Contexto:** os WAVs gerados por script ocupariam dezenas de MB e não se adaptariam ao ritmo do jogo (música por área, fases de chefe).
+- **Decisão:** todo o áudio é sintetizado em tempo real com WebAudio (`src/audio/audio.js`), sem arquivos de som; `assets/audio/` fica vazio. Três barramentos (música, efeitos, ambiente) com volumes de `save.settings`; música gerada por padrão de notas por área e camada extra na fase 2 de chefe.
+- **Consequência:** nenhum crédito de terceiros para som; tamanho do build fica pequeno; o áudio só existe com o jogo aberto no navegador.
+
+## D14 — Combate do M1 (telegrafia, aggro, leash, dano)
+- **Contexto:** no primeiro teste jogável os 12 inimigos comuns matavam rápido demais e perseguiam o jogador pela masmorra inteira.
+- **Decisão:** dano dos 12 inimigos comuns ×0,6 em `data/enemies.json`; aggro de 9 tiles com linha de visão (campo de fluxo); leash de 15 tiles (volta ao posto e cura); todo ataque inimigo é telegrafado (windup) antes de causar dano. O ajuste fino de balanceamento é o da simulação do M5.
+- **Consequência:** chefes com HP grande (Cramulhão 18.600) exigem equipamento e talentos; a Rezadeira ainda não vence o Cramulhão na simulação sem cabeça — anotado para o M5.
+
+## D15 — Derrota e renascimento
+- **Decisão:** `game.killPlayer()` marca o jogador morto e `game.respawn()` recria a área inteira (inimigos renascem, chefe recomeça, jogador no início da área, `reviveHpPct = 0,5` da vida e perda de `goldLossPct` das Cinzas, conforme a especificação §"Derrota"). A tela de morte é desenhada no próprio canvas ("MORTO" / "Pressione ESPAÇO ou clique para renascer"); `Espaço`/clique em `main.js` chamam `respawn`.
+- **Consequência:** o evento `death` da UI é um no-op; sair da masmorra e voltar depois recomeça a área.
+
+## D16 — Cidade em tela própria + consertos do M1
+- A cidade (Almas Novas) é uma tela DOM (`ui.showCity`) sobre fundo estilizado; os serviços são modais (`ui/shop.js`).
+- `App.tick` só avança o jogo quando `ui.screen === 'game'` e `g.player` existe, mas processa eventos e sincroniza a UI sempre que há personagem carregado — isso consertou a tela presa ao sair da masmorra pelo portal.
+- `App.toast` delega para `UI.toast`; sem ele, o `rerender` das lojas abortava com exceção e mostrava Cinzas antigas.
+- "Sair" no menu chama `window.close()`; quando o navegador bloqueia, aparece um toast explicando para fechar a aba.
+- Rebind de teclas grava em `save.settings.keymap` (ex.: `h1: "g"`), usado pelo HUD e pelos atalhos.
