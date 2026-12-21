@@ -1,0 +1,51 @@
+{
+  "slots": [
+    { "id": "arma", "nome": "Arma", "icon": "machete" },
+    { "id": "cabeca", "nome": "Cabeça", "icon": "hood" },
+    { "id": "peito", "nome": "Peito", "icon": "leather-armor" },
+    { "id": "maos", "nome": "Mãos", "icon": "gloves" },
+    { "id": "pes", "nome": "Pés", "icon": "cowboy-boot" },
+    { "id": "anel", "nome": "Anel", "icon": "diamond-ring" },
+    { "id": "amuleto", "nome": "Amuleto", "icon": "prayer-beads" }
+  ],
+  "raridades": {
+    "comum": { "nome": "Comum", "cor": "#c9c2b0", "afixos": [0, 0], "pref": "" },
+    "incomum": { "nome": "Incomum", "cor": "#6fb04a", "afixos": [1, 1], "pref": "Bento " },
+    "raro": { "nome": "Raro", "cor": "#4a8fd4", "afixos": [2, 3], "pref": "Forte " },
+    "lendario": { "nome": "Lendário", "cor": "#e6a52e", "afixos": [3, 3], "pref": "" }
+  },
+  "bases": {
+    "arma": { "jagunco": { "nome": "Facão", "icon": "machete" }, "cacador": { "nome": "Besta", "icon": "crossbow" }, "rezadeira": { "nome": "Rosário", "icon": "prayer-beads" } },
+    "cabeca": { "todas": { "nome": "Chapéu de Couro", "icon": "hood" } },
+    "peito": { "todas": { "nome": "Couro Curtido", "icon": "leather-armor" } },
+    "maos": { "todas": { "nome": "Luvas de Vaqueta", "icon": "gloves" } },
+    "pes": { "todas": { "nome": "Bota de Couro", "icon": "cowboy-boot" } },
+    "anel": { "todas": { "nome": "Anel de Latão", "icon": "diamond-ring" } },
+    "amuleto": { "todas": { "nome": "Amuleto de Contas", "icon": "prayer-beads" } }
+  },
+  "afixos": [
+    { "id": "dano", "nome": "Dano", "stat": "dmgPct", "fmt": "pct", "min1": 4, "max1": 8, "min20": 20, "max20": 35 },
+    { "id": "vida", "nome": "Vida", "stat": "hpFlat", "fmt": "flat", "min1": 10, "max1": 20, "min20": 80, "max20": 160 },
+    { "id": "critico", "nome": "Crítico", "stat": "critPct", "fmt": "pct", "min1": 1, "max1": 2, "min20": 5, "max20": 8 },
+    { "id": "vel_ataque", "nome": "Velocidade de ataque", "stat": "atkSpeedPct", "fmt": "pct", "min1": 2, "max1": 4, "min20": 8, "max20": 12 },
+    { "id": "roubo_vida", "nome": "Roubo de vida", "stat": "lifestealPct", "fmt": "pct", "min1": 0.5, "max1": 1, "min20": 2, "max20": 3 },
+    { "id": "resistencia", "nome": "Resistência", "stat": "resistPct", "fmt": "pct", "min1": 2, "max1": 4, "min20": 8, "max20": 12 },
+    { "id": "area", "nome": "Área", "stat": "areaPct", "fmt": "pct", "min1": 5, "max1": 10, "min20": 15, "max20": 25 },
+    { "id": "recurso", "nome": "Recurso máximo", "stat": "resourceFlat", "fmt": "flat", "min1": 5, "max1": 10, "min20": 25, "max20": 40 }
+  ],
+  "lendarios": [
+    { "id": "facao_bilhete", "nome": "Facão de Bilhete", "slot": "arma", "classe": "jagunco", "icon": "machete", "desc": "Cada 3º acerto do básico marca em área e devolve 10 de Fôlego." },
+    { "id": "bruaca", "nome": "Bruaca do Jagunço", "slot": "peito", "classe": "jagunco", "icon": "leather-armor", "desc": "Brado do Jaguara dura +4 s e reflete 15% do dano recebido." },
+    { "id": "bota_couro", "nome": "Bota de Couro Cru", "slot": "pes", "classe": "jagunco", "icon": "cowboy-boot", "desc": "Rasteira: recarga -2 s e atordoamento +0,5 s." },
+    { "id": "espingarda_cego", "nome": "Espingarda do Cego", "slot": "arma", "classe": "cacador", "icon": "crossbow", "desc": "Leque de Espingarda dispara em 360° (8 projéteis) com +25% de dano." },
+    { "id": "luvas_polvora", "nome": "Luvas de Pólvora", "slot": "maos", "classe": "cacador", "icon": "gloves", "desc": "Armadilha de Lâmina explode 2× maior e devolve 10 de Pólvora por abate." },
+    { "id": "chapeu_rastejador", "nome": "Chapéu do Rastejador", "slot": "cabeca", "classe": "cacador", "icon": "hood", "desc": "Bala Marcada atravessa +2 inimigos e marca em área ao acertar." },
+    { "id": "rosario_osso", "nome": "Rosário de Osso", "slot": "arma", "classe": "rezadeira", "icon": "prayer-beads", "desc": "Maldição do Rosário dura +3 s e se espalha para 1 inimigo próximo ao morrer." },
+    { "id": "veu_benzedeira", "nome": "Véu da Benzedeira", "slot": "cabeca", "classe": "rezadeira", "icon": "hood", "desc": "Oração de Cura também dá +10% de resistência por 4 s." },
+    { "id": "terco_promessa", "nome": "Terço da Promessa", "slot": "amuleto", "classe": "rezadeira", "icon": "prayer-beads", "desc": "Ao encher a Dívida de um chefe, cura 30% da vida." },
+    { "id": "botina", "nome": "Botina do Andarilho", "slot": "pes", "classe": "neutro", "icon": "cowboy-boot", "desc": "Esquiva ganha +1 carga." },
+    { "id": "anel_cinzas", "nome": "Anel das Cinzas", "slot": "anel", "classe": "neutro", "icon": "diamond-ring", "desc": "+25% Cinzas; inimigos marcados soltam +75% no total." },
+    { "id": "amuleto_padroeiro", "nome": "Amuleto do Padroeiro", "slot": "amuleto", "classe": "neutro", "icon": "prayer-beads", "desc": "Bênçãos do Altar duram o dobro; poção cura +15%." }
+  ],
+  "melhoriaNomes": ["", "+1", "+2", "+3", "+4", "+5"]
+}

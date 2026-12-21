@@ -1,0 +1,11 @@
+@font-face { font-family: 'Rye'; src: url('assets/fonts/rye-400.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Bitter'; src: url('assets/fonts/bitter-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Bitter'; src: url('assets/fonts/bitter-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+:root { --carvao: #1a1512; --osso: #e8dcc0; --ocre: #c28a3a; --brasa: #e0662a; --sangue: #8c1c13; --cinza: #7a7a72; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--carvao); color: var(--osso); font-family: 'Bitter', Georgia, serif; overflow: hidden; }
+#app { position: fixed; inset: 0; }
+#boot { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 24px; }
+.boot-title { font-family: 'Rye', serif; font-weight: 400; color: var(--ocre); font-size: clamp(32px, 6vw, 64px); margin: 0; text-shadow: 0 3px 0 #000; }
+#boot-msg { color: var(--osso); opacity: 0.85; max-width: 720px; }

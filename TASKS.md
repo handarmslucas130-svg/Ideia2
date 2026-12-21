@@ -1,0 +1,51 @@
+# Tarefas — Cinzas do Sertão
+
+Status: `[ ]` a fazer · `[~]` em andamento · `[x]` feito e verificado.
+
+## M0 — Estrutura
+- [x] Especificação aprovada (`docs/ESPECIFICACAO.md`)
+- [x] Pastas do projeto e fontes OFL (Rye, Bitter) com `OFL-*.txt`
+- [x] Ícones SVG CC BY 3.0 (94 slugs do Game-icons.net)
+- [x] Áudio: download da Kenney bloqueado → plano B (síntese própria) em `DECISIONS.md`
+- [x] `data/balance.json`, `data/classes.json`, `data/enemies.json`, `data/items.json`, `data/areas.json`, `data/texts.json`
+- [x] `src/core/{rng,math,data}.js`
+- [x] `src/world/dungeon.js` (gerador, colisão, campo de fluxo) + testes (200 sementes)
+- [x] `src/loot/loot.js` (raridades, afixos, lendários, economia) + testes (10.000 rolagens)
+- [x] `src/save/save.js` (save_v1, 3 espaços + Covil, exportar/importar) + testes
+- [x] `tools/build.mjs` (valida dados e monta `dist/`), `tools/servidor.mjs`, `iniciar.sh`, `iniciar.bat`
+- [x] `index.html`, `styles.css`, `src/main.js` (esqueleto de boot)
+- [x] `node --test`: 9/9 verdes
+- [x] Build e servidor na porta 3000 respondendo (HTTP 200)
+- [x] Docs: `TASKS.md`, `DECISIONS.md`, `CHANGELOG.md`, `CREDITS.md`, `README.md`, `LICENSE`, `LICENSE-DOCS`, `docs/GDD.md`
+
+## M1 — Protótipo jogável (1 classe, Vila Seca → Mula-sem-Cabeça)
+- [ ] Simulação DOM-free (`src/game.js`): estados cidade/masmorra, movimento e colisão, básico + habilidades, inimigos e IA, projéteis, loot no chão, XP/nível, Cinzas, morte/renascer, save/load
+- [ ] Render em canvas: tiles iso offscreen, sprites, partículas, câmera, feixes de loot
+- [ ] UI: HUD, criar personagem, cidade, inventário básico, morte
+- [ ] Teste de fumaça do laço completo no navegador
+
+## M2 — Todo o conteúdo
+- [ ] 3 classes e 15 habilidades, 2 ramos × 3 passivas, respec
+- [ ] 12 inimigos, 4 chefes (2 fases, Dívida), 4 áreas e 2 finais
+- [ ] 12 lendários, 8 afixos, 7 slots, baús, bilhetes, Altar, Cofre, Dívida do Velho
+- [ ] Covil Eterno (10 andares, 6 modificadores), 3 dificuldades, lojas do Ferreiro e Boticário
+- [ ] Testes de lógica completos + simulação de balanceamento
+
+## M3 — Menus, UI, save e ajustes
+- [ ] 12 telas da especificação (título, seleção de save, criar personagem, cidade, masmorra/HUD, inventário, personagem/talentos, mapa, ferreiro, boticário, benzedeira, fim/créditos)
+- [ ] Ajustes (áudio, vídeo, acessibilidade, teclas, exportar/importar save)
+
+## M4 — Arte e áudio finais
+- [ ] `tools/gen_art.py` (capa, retratos, telas de chefe, ícones de UI) e integração
+- [ ] `tools/gen_audio.py` (7 músicas + ~25 efeitos) e WebAudio com 3 barramentos
+
+## M5 — Balanceamento, desempenho, acessibilidade
+- [ ] Simulação de balanceamento dentro das faixas (poder 55/45, TTK, economia)
+- [ ] Medição de desempenho com 150 inimigos
+- [ ] Revisão de acessibilidade (daltonismo, redução de flash/tremor, escala de fonte)
+
+## M6 — Testes finais, build, entrega
+- [ ] Testes finais (unitários + fumaça no navegador), build em `dist/`
+- [ ] ZIP `< 25 MB`, README/CREDITS/CHANGELOG finais
+- [ ] Commit, push da branch e PR para `main` via `cloud_git`
+- [ ] Preview na porta 3000 e relatório final
