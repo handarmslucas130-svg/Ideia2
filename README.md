@@ -38,6 +38,7 @@ Abra **http://localhost:3000**. Funciona em Chromium, Firefox e Safari atuais (d
 - **Loot:** 7 slots, 8 afixos, raridades 55/30/13/2%, 12 lendários com poderes únicos, melhoria até +5 no Ferreiro.
 - **Cidade de Almas Novas:** Benzedeira (bênção, talentos, respec), Ferreiro (melhoria, venda, desmonte, Dívida do Velho) e Boticário (poções).
 - **3 dificuldades** (Vaqueiro, Cabra, Inferno), **8 bilhetes** de história e **2 finais**.
+- **Acessibilidade:** fonte em 3 níveis (90/100/125%), modo daltonismo com paleta Okabe-Ito e símbolos de raridade, reduzir flashes e tremor de câmera, segurar para atacar (opcional), remapeamento de teclas e aviso visual/sonoro antes de ataques fortes de chefe.
 
 ## Estrutura
 ```
@@ -50,7 +51,7 @@ src/progression/         personagem, XP, talentos, economia
 src/render/              tiles, sprites, partículas, câmera
 src/ui/                  telas e HUD
 src/audio/               WebAudio (música, efeitos, ambiente)
-data/*.json              TODO o balanceamento e conteúdo
+data/*.json              todo o balanceamento e conteúdo
 tools/                   build, servidor, geradores de arte, simulação
 tests/                   testes de lógica (node --test)
 docs/                    GDD e especificação
@@ -71,6 +72,7 @@ python3 tools/gen_art.py        # gera arte (Pillow)
 - [TASKS.md](TASKS.md) — checklist por marco
 - [DECISIONS.md](DECISIONS.md) — decisões e desvios registrados
 - [CHANGELOG.md](CHANGELOG.md) — mudanças por versão
+- [docs/RELATORIO-M5.md](docs/RELATORIO-M5.md) — medições de balanceamento, desempenho e acessibilidade
 - [CREDITS.md](CREDITS.md) — créditos e licenças
 
 ## Licenças
