@@ -281,6 +281,7 @@ kbd { display: inline-block; background: #17110d; border: 1px solid var(--borda)
 
 /* detalhe do item / tooltip */
 .item-detail { --rc: var(--comum); background: rgba(14, 10, 8, 0.72); border: 1px solid var(--borda); border-top: 2px solid var(--rc); border-radius: 6px; padding: 8px 10px; font-size: 0.86em; }
+.item-detail.r-comum { --rc: var(--comum); } .item-detail.r-incomum { --rc: var(--incomum); } .item-detail.r-raro { --rc: var(--raro); } .item-detail.r-lendario { --rc: var(--lendario); }
 .tt-head { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
 .tt-ico { width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; background: #17110d; border: 1px solid var(--rc); border-radius: 5px; }
 .tt-ico .ico { width: 30px; height: 30px; }
@@ -355,6 +356,15 @@ kbd { display: inline-block; background: #17110d; border: 1px solid var(--borda)
 .toast.levelup { font-weight: 700; }
 
 /* acessibilidade: fonte e reduções */
+body.cb { --comum: #d8d2c2; --incomum: #56b4e9; --raro: #f0e442; --lendario: #e69f00; }
+.cell-rc { position: absolute; left: 2px; bottom: 0; font-size: 0.62em; line-height: 1; color: var(--rc); display: none; text-shadow: 0 1px 1px #000; }
+body.cb .cell-rc { display: block; }
+.btn.active { background: linear-gradient(#b06a26, #7c4414); border-color: #d8964a; color: #fff7e4; font-weight: 700; }
+.boss-warn { position: absolute; left: 50%; top: 17%; transform: translateX(-50%); max-width: 80%; text-align: center; padding: 8px 18px; background: rgba(110, 20, 14, 0.92); border: 2px solid #ffb060; border-radius: 8px; color: #ffe9b8; font-family: 'Rye', Georgia, serif; font-size: 1.05em; letter-spacing: 0.4px; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .12s; box-shadow: 0 4px 18px rgba(0,0,0,0.6); z-index: 5; }
+.boss-warn.show { opacity: 1; visibility: visible; }
+body[data-screen="game"] .hud.reduce-flash .boss-warn, body[data-screen="game"] .hud.reduce-flash .boss-warn * { transition: none !important; animation: none !important; }
+.font-row { display: flex; align-items: center; gap: 6px; margin: 5px 0; font-size: 0.88em; }
+.font-row .s-lbl { flex: 1; color: #d8cbb0; }
 body[data-screen="game"] .hud.reduce-flash * { transition: none !important; }
 @media (max-width: 900px) {
   .inv-grid.equip { grid-template-columns: 1fr; }

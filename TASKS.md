@@ -48,9 +48,11 @@ Evidência do M3: revisão das 12 telas + tela de morte + epílogo + Covil contr
 Evidência do M4: `python3 tools/gen_art.py` (Pillow 13.0.0 + NumPy 2.5.5) gerou 10 PNGs em `assets/img/`: `capa.png` (1600×900), 3 retratos de classe (192×192), 4 telas de chefe (720×360), `ui_brasao.png` e `ui_ornato.png`. Integração: abertura e menu com capa + brasão + ornato, seleção de save e criar personagem com retrato, HUD com retrato, inventário com retrato na aba Equipamento (vazio), modal de chefe com arte. No navegador (host de preview): imagens carregadas (`naturalWidth > 0`) em todas as telas; Console sem erros; ÁudioContext em `running`, `setLayer(0.6)` altera `layerBus.gain`, `play('click'|'tick'|'victory'|'defeat'|'legendary'|'drop_lendario')` sem exceção; limite de 16 vozes/160 ms; som de clique global em botões/cartões, tique ao abrir bilhete, vitória ao matar chefe e ao escolher final. `node --test tests/*.test.mjs` 18/18; `node tools/build.mjs` ok (10 PNGs copiados para `dist/assets/img/`).
 
 ## M5 — Balanceamento, desempenho, acessibilidade
-- [ ] Simulação de balanceamento dentro das faixas (poder 55/45, TTK, economia)
-- [ ] Medição de desempenho com 150 inimigos
-- [ ] Revisão de acessibilidade (daltonismo, redução de flash/tremor, escala de fonte)
+- [x] Simulação de balanceamento dentro das faixas (poder 55/45, TTK, economia)
+- [x] Medição de desempenho com 150 inimigos
+- [x] Revisão de acessibilidade (daltonismo, redução de flash/tremor, escala de fonte)
+
+Evidência do M5: ver `docs/RELATORIO-M5.md`. Balanceamento só em `data/balance.json` (`level.dmgPerLevelPct` 0,45; `weaponGrowth` 1,022; `upgrade.bonusPct` 0,04): `node tools/sim.mjs --poder` dá nv 20 = 54,8% / 55,1% / 57,3% (jagunço/caçador/rezadeira; antes 93,2%), TTK comum 18–49 s, DPS de fim ~630; bot de chefes 1/12 vs 0/12 (D21 — não confiável). Desempenho no navegador a 1280×720 com 140–150 inimigos e combate ativo: 59,5–59,9 FPS (p50 16,7 / p95 16,8 ms; `draw` médio 1,28 ms), heap 7–9 MB oscilando com GC em ~2 min de teste, DOM 145 nós estável, listas transitórias drenadas (10 min contínuos não foram rodados: o harness corta em 60 s; ver limitações no relatório). Acessibilidade: fonte em 3 níveis (90/100/125%, migração em `validateSave`), modo daltonismo (paleta Okabe-Ito + símbolos ● ◆ ★ ♛ no detalhe, mochila, loja e toasts) e aviso `⚠ {nome} — ataque forte!` com som e clarão (atenuado por "Reduzir flashes"), tudo verificado no navegador; `node --test tests/*.test.mjs` 19/19; `node tools/build.mjs` ok.
 
 ## M6 — Testes finais, build, entrega
 - [ ] Testes finais (unitários + fumaça no navegador), build em `dist/`

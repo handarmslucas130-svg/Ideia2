@@ -53,7 +53,7 @@ test('loot: lendário só do pool da classe/neutro do slot; nunca repete possuí
   assert.ok(gotLucky, 'rolagens extras aumentam raridade');
 });
 
-test('loot: economia — venda 4/6/9/12×nível, desmonte 60%, melhoria 40×nível até +5, arma cresce com nível', () => {
+test('loot: economia — venda 4/6/9/12×nível, desmonte 60%, melhoria 40×nível até +5, arma cresce 2,2%/nível e +4% por melhoria', () => {
   const mk = (rar, ilvl, nivel = 0) => ({ uid: 'x', slot: 'arma', raridade: rar, ilvl, nivel, afixos: [], classe: 'jagunco', base: 'Facão', nome: 'Facão', icon: 'machete', lead: null });
   assert.deepEqual(['comum', 'incomum', 'raro', 'lendario'].map((r) => sellValue(mk(r, 10))), [40, 60, 90, 120]);
   assert.equal(salvageValue(mk('raro', 10)), 54);
@@ -62,9 +62,9 @@ test('loot: economia — venda 4/6/9/12×nível, desmonte 60%, melhoria 40×nív
   assert.equal(upgradeCost(mk('comum', 10, 5)), null);
   const w1 = weaponDamage(mk('comum', 1)); const w10 = weaponDamage(mk('comum', 10)); const w20 = weaponDamage(mk('comum', 20));
   assert.equal(w1, 12);
-  assert.ok(w10 > 25 && w10 < 40, 'arma nv10 ' + w10);
-  assert.ok(w20 > 85 && w20 < 115, 'arma nv20 ' + w20);
-  assert.ok(Math.abs(weaponDamage(mk('comum', 10, 1)) - w10 * 1.08) < 0.2, '+8% por melhoria');
+  assert.ok(w10 > 13.5 && w10 < 16, 'arma nv10 ' + w10);
+  assert.ok(w20 > 16.5 && w20 < 20, 'arma nv20 ' + w20);
+  assert.ok(Math.abs(weaponDamage(mk('comum', 10, 1)) - w10 * 1.04) < 0.2, '+4% por melhoria');
   assert.equal(itemLevel(makeRng(1), 1) <= 3, true);
   assert.equal(itemLevel(makeRng(1), 20) <= 20, true);
 });
@@ -74,7 +74,7 @@ test('loot: stats somam afixos e lendário aplica bônus de arma', () => {
   const item = makeLegendaryItem(rng, DATA.leadById.espingarda_cego, 15);
   assert.equal(item.raridade, 'lendario'); assert.equal(item.slot, 'arma'); assert.equal(item.classe, 'cacador'); assert.equal(item.afixos.length, 3);
   const st = itemStats(item);
-  assert.ok(st.weaponDmg > 50);
+  assert.ok(st.weaponDmg > 15);
   const total = item.afixos.reduce((s, a) => s + a.val, 0);
   assert.ok(total > 0);
   assert.equal(itemStats(null).weaponDmg, 0);

@@ -1,6 +1,6 @@
 // Interface completa: abertura, menu, criação de personagem, cidade (DOM), HUD, modais e ajustes.
 import { DATA } from '../core/data.js';
-import { el, clear, icon, modal, fmtTime, RARITY_COLOR, RARITY_NAME } from './dom.js';
+import { el, clear, icon, modal, fmtTime, RARITY_COLOR, RARITY_NAME, rarityLabel } from './dom.js';
 import { openInventory } from './items.js';
 import { openFerreiro, openBoticario, openBenzedeira, openPortal, openLore, openLegendaryPick } from './shop.js';
 import * as CH from '../progression/character.js';
@@ -254,7 +254,8 @@ export class UI {
       el('button', { class: 'hbtn', title: 'Personagem', onclick: () => openInventory(app, 'equip') }, icon('breastplate'), el('kbd', {}, keyLabel(km.char))),
       el('button', { class: 'hbtn', title: 'Mapa', onclick: () => this.toggleMap() }, icon('treasure-map'), el('kbd', {}, keyLabel(km.map))),
       el('button', { class: 'hbtn', title: 'Pausa', onclick: () => this.openPause() }, el('span', { class: 'pause-ico', text: '⏸' }), el('kbd', {}, 'Esc')));
-    const hud = el('div', { class: 'hud' }, topLeft, topRight, objBox, targetBox, btns, orbBox, el('div', { class: 'hud-hints', text: `Clique esq.: mover/atacar · Clique dir.: habilidade 1 · ${keyLabel(km.interact)}: interagir` }));
+    const bossWarn = el('div', { class: 'boss-warn', role: 'status', 'aria-live': 'assertive' });
+    const hud = el('div', { class: 'hud' }, topLeft, topRight, objBox, targetBox, btns, orbBox, bossWarn, el('div', { class: 'hud-hints', text: `Clique esq.: mover/atacar · Clique dir.: habilidade 1 · ${keyLabel(km.interact)}: interagir` }));
     this.root.appendChild(hud);
     this.hud = {
       hud, lifeOrb, resOrb, potRow, skillBtns, basicBtn, dodgeBtn, potBtn, xpFill, topLeft, topRight, objBox, targetBox,
@@ -262,8 +263,9 @@ export class UI {
       miniCtx: topRight.querySelector('canvas').getContext('2d'),
       pName: hud.querySelector('.p-name'), pLvl: hud.querySelector('.p-lvl'), xpTxt: hud.querySelector('.xp-txt'),
       areaName: hud.querySelector('.area-name'), areaFloor: hud.querySelector('.area-floor'), coinTxt: hud.querySelector('.coin-txt'), bagTxt: hud.querySelector('.bag-txt'),
-      hintKey: km.interact,
+      bossWarn, hintKey: km.interact,
     };
+    this._warnSeen = new WeakSet(); this._warnT = null;
     this.choiceOpen = null; this.noteOpen = false;
     const st = app.save.settings;
     this.hud.hud.classList.toggle('no-shake', !!st.reduceShake);
@@ -278,6 +280,17 @@ export class UI {
     const g = this.app.game, c = g.char, p = g.player;
     if (!p || !g.dungeon && g.mode !== 'dungeon') return;
     const st = g.pstats;
+    // aviso antes de ataque forte de chefe: faixa na HUD + som (o clarão do impacto vem depois)
+    for (const s of g.strikes) {
+      if (s.boss && s.label && s.dmg > 0 && !this._warnSeen.has(s)) {
+        this._warnSeen.add(s);
+        h.bossWarn.textContent = `⚠ ${s.label} — ataque forte!`;
+        h.bossWarn.classList.add('show');
+        if (this._warnT) clearTimeout(this._warnT);
+        this._warnT = setTimeout(() => h.bossWarn.classList.remove('show'), Math.max(500, (s.delay || 0.9) * 1000));
+        this.app.audio.play('warn');
+      }
+    }
     // orbes
     const hpPct = Math.max(0, Math.min(1, p.hp / st.hpMax));
     h.lifeOrb.querySelector('.orb-fill').style.height = (hpPct * 100) + '%';
@@ -533,7 +546,7 @@ export class UI {
       }
       case 'loot': {
         const it = ev.item;
-        if (it) this.toast(`${RARITY_NAME[it.raridade]}: ${it.nome}${it.nivel ? ' +' + it.nivel : ''}`, it.raridade === 'lendario' ? 'legend' : it.raridade === 'raro' ? 'raro' : it.raridade === 'incomum' ? 'incomum' : 'info');
+        if (it) this.toast(`${rarityLabel(it.raridade)}: ${it.nome}${it.nivel ? ' +' + it.nivel : ''}`, it.raridade === 'lendario' ? 'legend' : it.raridade === 'raro' ? 'raro' : it.raridade === 'incomum' ? 'incomum' : 'info');
         break;
       }
       case 'levelup': {
@@ -576,6 +589,18 @@ export class UI {
   }
 
   // ---------- ajustes ----------
+  // Fonte em 3 níveis discretos (Pequeno 90%, Normal 100%, Grande 125%).
+  fontRow(s) {
+    const app = this.app;
+    const opts = [[90, 'Pequeno'], [100, 'Normal'], [125, 'Grande']];
+    const btns = opts.map(([v, lbl]) => el('button', {
+      class: 'btn small' + (s.fontSize === v ? ' active' : ''), 'aria-pressed': s.fontSize === v ? 'true' : 'false',
+      onclick: (e) => { s.fontSize = v; app.applySettings(); app.persist(); for (const b of btns) { const on = b.dataset.v === String(v); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); } },
+    }, lbl));
+    btns.forEach((b, i) => { b.dataset.v = String(opts[i][0]); });
+    return el('div', { class: 'font-row', role: 'group', 'aria-label': 'Tamanho da fonte' }, el('span', { class: 's-lbl', text: 'Tamanho da fonte' }), ...btns);
+  }
+
   openSettings() {
     const app = this.app, s = app.save.settings;
     const apply = () => { app.applySettings(); app.persist(); };
@@ -606,9 +631,10 @@ export class UI {
               else this.toast('Tela cheia não é suportada neste navegador.', 'warn');
             } }, 'Alternar')),
           el('div', { class: 'sec-title', text: 'Acessibilidade' }),
-          slider('Tamanho da fonte', 'fontSize', 80, 140, '%'),
+          this.fontRow(s),
           check('Reduzir tremor de câmera', 'reduceShake'),
           check('Reduzir flashes', 'reduceFlashes'),
+          check('Modo daltonismo (paleta alternativa e símbolos de raridade)', 'colorblind'),
           check('Segurar o botão para atacar continuamente (desmarque para clicar a cada golpe)', 'holdToAttack'),
           check('Silenciar quando a janela perde foco', 'muteOnBlur')),
         el('div', { class: 'set-col' },

@@ -4,6 +4,8 @@
 
 export const TW = 64, TH = 32, WALL_H = 30;
 export const RARITY_COLOR = { comum: '#b9b2a0', incomum: '#6fb04a', raro: '#4a9be6', lendario: '#e6a52e' };
+// paleta segura para daltonismo (Okabe-Ito): azul, amarelo, laranja e cinza claro
+export const RARITY_COLOR_CB = { comum: '#d8d2c2', incomum: '#56b4e9', raro: '#f0e442', lendario: '#e69f00' };
 
 export function isoX(x, y) { return (x - y) * (TW / 2); }
 export function isoY(x, y) { return (x + y) * (TH / 2); }
@@ -312,7 +314,8 @@ export class Renderer {
       ctx.fillStyle = '#c9a04a'; ctx.fillRect(-2.5, -15 + bob, 5, 3);
       ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fillRect(-3, -6 + bob, 2, 4);
     } else if (pk.kind === 'item' && pk.item) {
-      const col = RARITY_COLOR[pk.item.raridade] || RARITY_COLOR.comum;
+      const pal = (this.settings && this.settings.colorblind) ? RARITY_COLOR_CB : RARITY_COLOR;
+      const col = pal[pk.item.raridade] || pal.comum;
       const beam = pk.item.raridade === 'lendario' ? 120 : pk.item.raridade === 'raro' ? 84 : pk.item.raridade === 'incomum' ? 58 : 30;
       const g = ctx.createLinearGradient(0, 0, 0, -beam);
       g.addColorStop(0, col + 'cc'); g.addColorStop(0.4, col + '44'); g.addColorStop(1, col + '00');
@@ -562,6 +565,11 @@ export class Renderer {
         ctx.save(); ctx.font = 'bold 15px Bitter, serif'; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = '#120c0a';
         ctx.strokeText(s.label, x, y - 4); ctx.fillStyle = '#ffe2c0'; ctx.fillText(s.label, x, y - 4); ctx.restore();
       }
+    }
+    // clarão do impacto de ataque forte de chefe: o aviso na HUD e o som vêm antes; aqui só o clarão, atenuado por reduceFlashes
+    if (game.bossFlash > 0) {
+      const a = Math.min(0.35, game.bossFlash * (this.settings && this.settings.reduceFlashes ? 0.6 : 2.0));
+      ctx.fillStyle = `rgba(255,150,80,${a.toFixed(3)})`; ctx.fillRect(0, 0, W, H);
     }
   }
 

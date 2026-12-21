@@ -7,7 +7,7 @@ export const SAVE_VERSION = 1;
 export function defaultSettings() {
   return {
     music: 70, sfx: 80, amb: 60,
-    fontSize: 100, reduceShake: false, reduceFlashes: false, holdToAttack: true, muteOnBlur: true,
+    fontSize: 100, reduceShake: false, reduceFlashes: false, colorblind: false, holdToAttack: true, muteOnBlur: true,
     keymap: { h1: '1', h2: '2', h3: '3', h4: '4', potion: 'q', dodge: 'Space', inv: 'i', char: 'c', map: 'm', pause: 'Escape', interact: 'e' },
   };
 }
@@ -70,7 +70,11 @@ export function validateSave(raw) {
   };
   out.settings.keymap = { ...base.settings.keymap, ...((raw.settings && raw.settings.keymap) || {}) };
   delete out.settings.holdToMove; // migração de saves anteriores ao M3
-  for (const k of ['music', 'sfx', 'amb', 'fontSize']) out.settings[k] = Math.max(0, Math.min(100, Number(out.settings[k]) || 0));
+  for (const k of ['music', 'sfx', 'amb']) out.settings[k] = Math.max(0, Math.min(100, Number(out.settings[k]) || 0));
+  // fonte em 3 níveis discretos (90/100/125%); saves antigos com slider contínuo são migrados pelo valor mais próximo
+  const fs = Number(out.settings.fontSize) || 100;
+  out.settings.fontSize = fs >= 113 ? 125 : fs <= 92 ? 90 : 100;
+  out.settings.colorblind = !!out.settings.colorblind;
   if (!Array.isArray(out.meta.notes)) out.meta.notes = [];
   if (!Array.isArray(out.meta.endings)) out.meta.endings = [];
   return out;

@@ -192,6 +192,7 @@ export class AudioSys {
       case 'roar': this.note(95, t, 0.6, 'sawtooth', 0.24, { to: 55, cutoff: 700, attack: 0.04 }); this.noise(t, 0.5, 0.2, { filter: 'bandpass', freq: 350, to: 160, q: 0.9, attack: 0.04 }); break;
       case 'boss_roar': this.note(72, t, 1.0, 'sawtooth', 0.3, { to: 40, cutoff: 600, attack: 0.08 }); this.noise(t, 0.9, 0.28, { filter: 'bandpass', freq: 280, to: 110, q: 0.8, attack: 0.08 }); break;
       case 'boss_attack': this.noise(t, 0.3, 0.34, { filter: 'bandpass', freq: 600, to: 180, q: 0.9 }); this.note(110, t, 0.28, 'sawtooth', 0.2, { to: 48, cutoff: 650 }); break;
+      case 'warn': this.note(880, t, 0.09, 'square', 0.15); this.note(880, t + 0.15, 0.1, 'square', 0.15); break; // aviso sonoro antes de ataque forte
       case 'boss_die': this.note(130, t, 1.2, 'sawtooth', 0.32, { to: 32, cutoff: 800, attack: 0.02 }); this.noise(t, 1.1, 0.34, { filter: 'lowpass', freq: 1400, to: 90, attack: 0.02 }); break;
       case 'crit': this.note(980, t, 0.07, 'square', 0.12, { to: 1500 }); this.note(1480, t + 0.03, 0.1, 'triangle', 0.1); break;
       case 'hurt': this.note(190, t, 0.18, 'sawtooth', 0.2, { to: 85, cutoff: 900 }); this.noise(t, 0.12, 0.16, { filter: 'lowpass', freq: 1200 }); break;

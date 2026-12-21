@@ -56,6 +56,7 @@ class App {
     this.audio.setVolumes({ music: s.music, sfx: s.sfx, amb: s.amb });
     this.audio.setMuted(!!(s.muteOnBlur && this.blurred));
     document.documentElement.style.fontSize = (16 * (s.fontSize || 100) / 100) + 'px';
+    if (document.body) document.body.classList.toggle('cb', !!s.colorblind);
     const hud = this.ui.hud && this.ui.hud.hud;
     if (hud) {
       hud.classList.toggle('reduce-shake', !!s.reduceShake);

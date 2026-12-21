@@ -1,6 +1,6 @@
 # Changelog — Cinzas do Sertão
 
-Formato baseado em Keep a Changelog. Versão do jogo = `version` de `data/balance.json`.
+Formato baseado em Keep a Changelog. Versão do jogo = marco entregue (0.x); `version` de `data/balance.json` é a versão do esquema de dados (1).
 
 ## [0.1.0] — M0 (estrutura) — 2026-12-21
 ### Adicionado
@@ -17,6 +17,18 @@ Formato baseado em Keep a Changelog. Versão do jogo = `version` de `data/balanc
 ### Decidido
 - Áudio será sintetizado por código (download da Kenney bloqueado) — D7.
 - Cidade como tela; escala de inimigos/armas ajustada; economia em `balance.json`; regras de sorte de raridade e afixos — D8 a D13 em `DECISIONS.md`.
+
+## [0.6.0] — M5 (balanceamento, desempenho e acessibilidade) — 2026-12-21
+### Mudado
+- Balanceamento em `data/balance.json`: `level.dmgPerLevelPct` 0,04 → 0,45, `weaponGrowth` 1,12 → 1,022, `upgrade.bonusPct` 0,08 → 0,04. Divisão de poder no nv 20: 56,5% de equipamento em média (54,8% / 55,1% / 57,3%), antes 93,2%; TTK de inimigo comum 18–49 s; DPS de fim de jogo ~630. `tests/loot.test.mjs` ajustado à nova curva.
+- Ajustes → Acessibilidade: fonte em 3 níveis discretos (Pequeno 90%, Normal 100%, Grande 125%), com migração de saves antigos.
+- Raridade deixa de depender só de cor: símbolos ● ◆ ★ ♛ no texto de raridade (detalhe do item, loja, toasts) e, no novo modo daltonismo, paleta Okabe-Ito em toda a interface e nos itens no chão.
+
+### Adicionado
+- Opção "Modo daltonismo" nos Ajustes (`settings.colorblind`).
+- Aviso de ataque forte de chefe: faixa `⚠ {nome} — ataque forte!` na HUD, som `warn` (dois bipes) e clarão no impacto, atenuado por "Reduzir flashes".
+- `docs/RELATORIO-M5.md` com medições de balanceamento, desempenho (59,5–59,9 FPS com 150 inimigos a 1280×720) e acessibilidade; decisões D24–D26.
+- Teste de save para a fonte em 3 níveis e o modo daltonismo.
 
 ## [0.5.0] — M4 (arte e áudio finais) — 2026-12-21
 ### Adicionado

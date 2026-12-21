@@ -1,6 +1,6 @@
 // Itens: cartão, tooltip com comparação e janela de Inventário / Personagem / Talentos.
 import { DATA } from '../core/data.js';
-import { el, clear, icon, modal, RARITY_NAME, RARITY_COLOR } from './dom.js';
+import { el, clear, icon, modal, RARITY_NAME, RARITY_COLOR, RARITY_SYM, rarityLabel } from './dom.js';
 import { itemStats, itemScore, sellValue, salvageValue, upgradeCost, weaponDamage, formatAffix } from '../loot/loot.js';
 import * as CH from '../progression/character.js';
 import * as EC from '../progression/economy.js';
@@ -15,13 +15,12 @@ function itemClassNote(it, classe) {
 // Retorna o elemento de detalhe do item, com comparação opcional contra o item equipado no mesmo slot.
 export function itemDetail(it, char, compareTo, opts = {}) {
   const slotDef = DATA.items.slots.find((s) => s.id === it.slot);
-  const rc = RARITY_COLOR[it.raridade] || '#b9b2a0';
-  const wrap = el('div', { class: 'item-detail', style: { '--rc': rc } });
+  const wrap = el('div', { class: 'item-detail r-' + it.raridade });
   wrap.appendChild(el('div', { class: 'tt-head' },
     el('div', { class: 'tt-ico' }, icon(it.icon)),
     el('div', {},
       el('div', { class: 'tt-name', text: itemFullName(it) }),
-      el('div', { class: 'tt-sub', text: `${(slotDef && slotDef.nome) || it.slot} · ${RARITY_NAME[it.raridade]} · nível do item ${it.ilvl}` }))));
+      el('div', { class: 'tt-sub', text: `${(slotDef && slotDef.nome) || it.slot} · ${rarityLabel(it.raridade)} · nível do item ${it.ilvl}` }))));
   const lead = it.lead ? DATA.leadById[it.lead] : null;
   if (lead) wrap.appendChild(el('div', { class: 'tt-lead' }, el('b', {}, 'Lendário: '), lead.desc));
   const note = itemClassNote(it, char.classe);
@@ -190,7 +189,7 @@ export function openInventory(app, startTab = 'equip') {
         class: 'cell r-' + it.raridade + (sel && sel.where === 'bag' && sel.idx === i ? ' sel' : '') + (it.travado ? ' locked' : ''),
         onclick: () => { if (sel && sel.where === 'bag' && sel.idx === i) doEquipBag(i); else { sel = { where: 'bag', idx: i }; render(); } },
         oncontextmenu: (e) => { e.preventDefault(); sel = { where: 'bag', idx: i }; confirmSellAll = null; render(); },
-      }, icon(it.icon), it.nivel ? el('span', { class: 'cell-plus', text: '+' + it.nivel }) : null, it.travado ? el('span', { class: 'cell-lock', text: '🔒' }) : null);
+      }, icon(it.icon), el('span', { class: 'cell-rc', title: RARITY_NAME[it.raridade], text: RARITY_SYM[it.raridade] }), it.nivel ? el('span', { class: 'cell-plus', text: '+' + it.nivel }) : null, it.travado ? el('span', { class: 'cell-lock', text: '🔒' }) : null);
       attachTip(cell, it, c);
       grid.appendChild(cell);
     }

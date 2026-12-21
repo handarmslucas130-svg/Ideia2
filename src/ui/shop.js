@@ -1,6 +1,6 @@
 // Serviços da cidade: Ferreiro, Boticário, Benzedeira, Portal, Covil Eterno e Dívida do Velho.
 import { DATA } from '../core/data.js';
-import { el, clear, icon, modal, newUid, RARITY_COLOR, RARITY_NAME } from './dom.js';
+import { el, clear, icon, modal, newUid, RARITY_COLOR, RARITY_NAME, rarityLabel } from './dom.js';
 import { sellValue, salvageValue, upgradeCost, weaponDamage } from '../loot/loot.js';
 import * as CH from '../progression/character.js';
 import * as EC from '../progression/economy.js';
@@ -66,7 +66,7 @@ export function openFerreiro(app) {
         el('div', { class: 'shop-ico', style: { color: RARITY_COLOR[r.it.raridade] } }, icon(r.it.icon)),
         el('div', { class: 'shop-info' },
           el('b', { style: { color: RARITY_COLOR[r.it.raridade] }, text: `${r.it.nome}${r.it.nivel ? ' +' + r.it.nivel : ''}` }),
-          el('span', { class: 'hint', text: ` ${r.equipped ? 'equipado' : 'mochila'} · ${RARITY_NAME[r.it.raridade]} · nível do item ${r.it.ilvl}${r.it.slot === 'arma' ? ` · dano ${weaponDamage(r.it)}` : ''}` })),
+          el('span', { class: 'hint', text: ` ${r.equipped ? 'equipado' : 'mochila'} · ${rarityLabel(r.it.raridade)} · nível do item ${r.it.ilvl}${r.it.slot === 'arma' ? ` · dano ${weaponDamage(r.it)}` : ''}` })),
         cost == null
           ? el('span', { class: 'hint', text: 'Máximo +5' })
           : el('button', { class: 'btn small' + (c.cinzas < cost ? ' disabled' : ''), onclick: () => {

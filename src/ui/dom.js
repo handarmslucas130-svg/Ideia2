@@ -54,3 +54,6 @@ export function modal(opts) {
 
 export const RARITY_NAME = { comum: 'Comum', incomum: 'Incomum', raro: 'Raro', lendario: 'Lendário' };
 export const RARITY_COLOR = { comum: '#b9b2a0', incomum: '#6fb04a', raro: '#4a9be6', lendario: '#e6a52e' };
+export const RARITY_SYM = { comum: '●', incomum: '◆', raro: '★', lendario: '♛' };
+// nome com símbolo: a raridade não depende só da cor (modo daltonismo)
+export const rarityLabel = (r) => `${RARITY_SYM[r] || RARITY_SYM.comum} ${RARITY_NAME[r] || RARITY_NAME.comum}`;

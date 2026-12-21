@@ -7,15 +7,15 @@
       "hpMul": 0.8,
       "dmgMul": 0.8,
       "lootMul": 0.8,
-      "xpMul": 1.0
+      "xpMul": 1
     },
     "cabra": {
       "nome": "Cabra",
       "desc": "A experiência padrão.",
-      "hpMul": 1.0,
-      "dmgMul": 1.0,
-      "lootMul": 1.0,
-      "xpMul": 1.0
+      "hpMul": 1,
+      "dmgMul": 1,
+      "lootMul": 1,
+      "xpMul": 1
     },
     "inferno": {
       "nome": "Inferno",
@@ -50,7 +50,7 @@
   "level": {
     "max": 20,
     "hpPerLevel": 10,
-    "dmgPerLevelPct": 0.04,
+    "dmgPerLevelPct": 0.45,
     "talentPerLevel": 1
   },
   "skills": {
@@ -98,14 +98,14 @@
   "upgrade": {
     "costMult": 40,
     "max": 5,
-    "bonusPct": 0.08
+    "bonusPct": 0.04
   },
   "weaponBase": 12,
-  "weaponGrowth": 1.12,
+  "weaponGrowth": 1.022,
   "potion": {
     "charges": 3,
     "healPct": 0.35,
-    "duration": 2.0,
+    "duration": 2,
     "price": 30
   },
   "death": {
@@ -125,14 +125,14 @@
   },
   "dodge": {
     "charges": 2,
-    "recharge": 3.0,
+    "recharge": 3,
     "iframes": 0.25,
-    "speed": 9.0,
+    "speed": 9,
     "duration": 0.22
   },
   "mark": {
     "goldBonusPct": 0.5,
-    "duration": 8.0,
+    "duration": 8,
     "goldPerKill": [
       4,
       9
@@ -145,7 +145,7 @@
   },
   "debt": {
     "max": 100,
-    "stun": 3.0,
+    "stun": 3,
     "dmgBonusPct": 0.3,
     "perPctHp": 1
   },

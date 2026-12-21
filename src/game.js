@@ -26,6 +26,7 @@ export class Game {
     this.cofre = null;
     this.banner = null; // {text, sub, kind, t}
     this.camShake = 0;
+    this.bossFlash = 0; // clarão de impacto de ataque forte de chefe (respeita reduceFlashes no renderer)
     this.paused = false;
     this.cleared = false;
     this.stats = null;
@@ -955,6 +956,7 @@ export class Game {
     this.char.stats.tempo = (this.char.stats.tempo || 0) + dt;
     if (this.banner) { this.banner.t -= dt; if (this.banner.t <= 0) this.banner = null; }
     if (this.camShake > 0) this.camShake = Math.max(0, this.camShake - dt * 1.8);
+    if (this.bossFlash > 0) this.bossFlash = Math.max(0, this.bossFlash - dt);
     this.recalc();
     this.updateFlow(dt);
     this.updatePlayer(dt);
@@ -1336,6 +1338,7 @@ export class Game {
         continue;
       }
       // inimigo/chefe
+      if (s.boss && s.label && s.dmg > 0) this.bossFlash = 0.3;
       const hitP = this.strikeHitsPlayer(s);
       if (s.dmg > 0 && hitP) {
         const dealt = this.hurtPlayer(s.dmg, s.src || null);

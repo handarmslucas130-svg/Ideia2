@@ -59,3 +59,21 @@ test('save: entradas inválidas são rejeitadas ou saneadas, nunca quebram', () 
   assert.throws(() => importSave('CINZAS1:@@@'));
   assert.throws(() => importSave('CINZAS1:' + Buffer.from('{"version":2}').toString('base64')));
 });
+
+test('save: acessibilidade — fonte em 3 níveis (90/100/125) e modo daltonismo', () => {
+  const base = newSave();
+  assert.equal(base.settings.fontSize, 100);
+  assert.equal(base.settings.colorblind, false);
+  const migra = (fs) => { const s = newSave(); s.settings.fontSize = fs; return validateSave(s).settings.fontSize; };
+  assert.equal(migra(80), 90);
+  assert.equal(migra(90), 90);
+  assert.equal(migra(95), 100);
+  assert.equal(migra(112), 100);
+  assert.equal(migra(113), 125);
+  assert.equal(migra(140), 125);
+  assert.equal(migra(125), 125);
+  const s = newSave(); s.settings.colorblind = 1; s.settings.fontSize = 125;
+  const v = validateSave(JSON.parse(JSON.stringify(s)));
+  assert.equal(v.settings.colorblind, true);
+  assert.equal(v.settings.fontSize, 125);
+});
