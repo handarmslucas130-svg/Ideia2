@@ -55,7 +55,9 @@ Evidência do M4: `python3 tools/gen_art.py` (Pillow 13.0.0 + NumPy 2.5.5) gerou
 Evidência do M5: ver `docs/RELATORIO-M5.md`. Balanceamento só em `data/balance.json` (`level.dmgPerLevelPct` 0,45; `weaponGrowth` 1,022; `upgrade.bonusPct` 0,04): `node tools/sim.mjs --poder` dá nv 20 = 54,8% / 55,1% / 57,3% (jagunço/caçador/rezadeira; antes 93,2%), TTK comum 18–49 s, DPS de fim ~630; bot de chefes 1/12 vs 0/12 (D21 — não confiável). Desempenho no navegador a 1280×720 com 140–150 inimigos e combate ativo: 59,5–59,9 FPS (p50 16,7 / p95 16,8 ms; `draw` médio 1,28 ms), heap 7–9 MB oscilando com GC em ~2 min de teste, DOM 145 nós estável, listas transitórias drenadas (10 min contínuos não foram rodados: o harness corta em 60 s; ver limitações no relatório). Acessibilidade: fonte em 3 níveis (90/100/125%, migração em `validateSave`), modo daltonismo (paleta Okabe-Ito + símbolos ● ◆ ★ ♛ no detalhe, mochila, loja e toasts) e aviso `⚠ {nome} — ataque forte!` com som e clarão (atenuado por "Reduzir flashes"), tudo verificado no navegador; `node --test tests/*.test.mjs` 19/19; `node tools/build.mjs` ok.
 
 ## M6 — Testes finais, build, entrega
-- [ ] Testes finais (unitários + fumaça no navegador), build em `dist/`
-- [ ] ZIP `< 25 MB`, README/CREDITS/CHANGELOG finais
-- [ ] Commit, push da branch e PR para `main` via `cloud_git`
-- [ ] Preview na porta 3000 e relatório final
+- [x] Testes finais (unitários + fumaça no navegador), build em `dist/`
+- [x] ZIP `< 25 MB`, README/CREDITS/CHANGELOG finais
+- [x] Commit, push da branch e PR para `main` via `cloud_git`
+- [x] Preview na porta 3000 e relatório final
+
+Evidência do M6: `node --test tests/*.test.mjs` 19/19; `node tools/build.mjs` ok (`dist/` com 10 PNGs, fontes, ícones, `src/`, `data/`). Fumaça no navegador (host de preview, janela 1280×720): abertura → clique em "Clique para começar" → menu → Novo jogo → espaço 2 → nome "Fumo", Caçador, Cabra → Começar → cidade (Almas Novas) → Portal do Sertão → "Viajar para Vila Seca" → andar com D/S, ataque com o mouse, habilidade `1`, inventário com `I` → `Esc`; **0 erros** de console/página. ZIP `cinzas-do-sertao.zip` com **8,3 MB** (331 arquivos, inclui `dist/`, exclui `.git/` e `tmp/`). Branch `freebuff/559df1629b5f43e459e17a9c` enviada e PR #1 aberto para `main` em `handarmslucas130-svg/Ideia2` (https://github.com/handarmslucas130-svg/Ideia2/pull/1). Preview na porta 3000 via `node tools/servidor.mjs 3000` / `cloud_show_dev_server(3000)`. Limitações conhecidas no `docs/RELATORIO-M5.md` (vazamento medido por ~2 min, não 10 min; FPS em navegador na nuvem).
