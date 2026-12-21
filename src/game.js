@@ -305,13 +305,13 @@ export class Game {
     const p = this.player; if (!p || p.dead) return;
     p.dest = { x, y }; p.autoTarget = null; p.holdBasic = false;
   }
-  cmdBasic(x, y) {
+  cmdBasic(x, y, hold = true) {
     const p = this.player; if (!p || p.dead) return;
     p.aim.x = x; p.aim.y = y;
     const e = this.enemyAt(x, y, 0.75);
     if (e) { p.autoTarget = e.eid; p.dest = null; }
     else { p.autoTarget = null; p.dest = { x, y }; }
-    p.holdBasic = true;
+    p.holdBasic = hold;
   }
   releaseBasic() { if (this.player) this.player.holdBasic = false; }
   cmdStop() { const p = this.player; if (p) { p.dest = null; p.autoTarget = null; p.holdBasic = false; } }
@@ -1060,7 +1060,10 @@ export class Game {
           this.movePlayerToward(target.x, target.y, dt);
         } else {
           p.dir = angleTo(p.x, p.y, target.x, target.y);
-          if (p.basicCd <= 0) this.castSkill(basicDef, target.x, target.y);
+          if (p.basicCd <= 0) {
+            this.castSkill(basicDef, target.x, target.y);
+            if (!p.holdBasic) p.autoTarget = null; // sem "segurar para atacar": um golpe por clique
+          }
         }
       } else if (p.dest) {
         const d = Math.hypot(p.dest.x - p.x, p.dest.y - p.y);

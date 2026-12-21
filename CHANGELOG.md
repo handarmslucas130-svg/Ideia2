@@ -18,6 +18,14 @@ Formato baseado em Keep a Changelog. Versão do jogo = `version` de `data/balanc
 - Áudio será sintetizado por código (download da Kenney bloqueado) — D7.
 - Cidade como tela; escala de inimigos/armas ajustada; economia em `balance.json`; regras de sorte de raridade e afixos — D8 a D13 em `DECISIONS.md`.
 
+## [0.4.0] — M3 (menus, UI, save e ajustes) — 2026-12-21
+### Corrigido
+- Ajustes: a opção de acessibilidade "segurar para atacar" (`holdToAttack`, padrão ligado) agora controla o ataque contínuo; desligada, cada clique no inimigo dá um golpe só (`cmdBasic(x, y, hold)` no motor). Saves anteriores com `holdToMove` são migrados.
+- Ajustes organizados em Áudio, Vídeo (tela cheia opcional), Acessibilidade, Teclas e Save.
+
+### Verificado
+- As 12 telas da especificação (§3.2) + morte, epílogo e Covil Eterno conferidas no navegador, com exportar/importar save, remapeamento de teclas e ataque por clique/segurando.
+
 ## [0.3.0] — M2 (todo o conteúdo) — 2026-12-21
 ### Adicionado
 - Recurso por abate de inimigo marcado por classe (`mark.resourceOnKill` em `data/balance.json`: Jagunço 20, Caçador 25, Rezadeira 20), inclusive no Covil.

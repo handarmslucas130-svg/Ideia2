@@ -7,7 +7,7 @@ export const SAVE_VERSION = 1;
 export function defaultSettings() {
   return {
     music: 70, sfx: 80, amb: 60,
-    fontSize: 100, reduceShake: false, reduceFlashes: false, holdToMove: true, muteOnBlur: true,
+    fontSize: 100, reduceShake: false, reduceFlashes: false, holdToAttack: true, muteOnBlur: true,
     keymap: { h1: '1', h2: '2', h3: '3', h4: '4', potion: 'q', dodge: 'Space', inv: 'i', char: 'c', map: 'm', pause: 'Escape', interact: 'e' },
   };
 }
@@ -69,6 +69,7 @@ export function validateSave(raw) {
     covil: normalizeSlot(raw.covil),
   };
   out.settings.keymap = { ...base.settings.keymap, ...((raw.settings && raw.settings.keymap) || {}) };
+  delete out.settings.holdToMove; // migração de saves anteriores ao M3
   for (const k of ['music', 'sfx', 'amb', 'fontSize']) out.settings[k] = Math.max(0, Math.min(100, Number(out.settings[k]) || 0));
   if (!Array.isArray(out.meta.notes)) out.meta.notes = [];
   if (!Array.isArray(out.meta.endings)) out.meta.endings = [];

@@ -589,13 +589,20 @@ export class UI {
       el('div', { class: 'modal-head' }, el('div', {}, el('div', { class: 'modal-title', text: 'Ajustes' }), el('div', { class: 'modal-sub', text: 'Salvos automaticamente neste navegador' })), el('button', { class: 'xbtn', onclick: () => { apply(); this.popOverlay(); } }, '✕')),
       el('div', { class: 'modal-body set-body' },
         el('div', { class: 'set-col' },
-          el('div', { class: 'sec-title', text: 'Som' }),
+          el('div', { class: 'sec-title', text: 'Áudio' }),
           slider('Música', 'music', 0, 100, '%'), slider('Efeitos', 'sfx', 0, 100, '%'), slider('Ambiente', 'amb', 0, 100, '%'),
-          el('div', { class: 'sec-title', text: 'Acessibilidade e tela' }),
+          el('div', { class: 'sec-title', text: 'Vídeo' }),
+          el('label', { class: 's-row' }, el('span', { class: 's-lbl', text: 'Tela cheia (opcional)' }),
+            el('button', { class: 'btn small', onclick: () => {
+              if (document.fullscreenElement) { if (document.exitFullscreen) document.exitFullscreen(); }
+              else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => this.toast('O navegador não permitiu tela cheia.', 'warn'));
+              else this.toast('Tela cheia não é suportada neste navegador.', 'warn');
+            } }, 'Alternar')),
+          el('div', { class: 'sec-title', text: 'Acessibilidade' }),
           slider('Tamanho da fonte', 'fontSize', 80, 140, '%'),
           check('Reduzir tremor de câmera', 'reduceShake'),
           check('Reduzir flashes', 'reduceFlashes'),
-          check('Segurar clique para andar (sem manter ataque)', 'holdToMove'),
+          check('Segurar o botão para atacar continuamente (desmarque para clicar a cada golpe)', 'holdToAttack'),
           check('Silenciar quando a janela perde foco', 'muteOnBlur')),
         el('div', { class: 'set-col' },
           el('div', { class: 'sec-title', text: 'Teclas (clique e aperte a nova tecla)' }),

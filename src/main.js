@@ -292,7 +292,7 @@ class App {
       if (ui.screen !== 'game' || ui.overlays.length || !g.player) return;
       if (g.player.dead) { if (e.button === 0) g.respawn(); return; }
       g.setAim(this.mouse.wx, this.mouse.wy);
-      if (e.button === 0) { this.mouse.down = true; g.cmdBasic(this.mouse.wx, this.mouse.wy); }
+      if (e.button === 0) { this.mouse.down = true; g.cmdBasic(this.mouse.wx, this.mouse.wy, this.save.settings.holdToAttack !== false); }
       else if (e.button === 2) { g.cmdSkill('h1'); }
     });
     window.addEventListener('mouseup', (e) => {
