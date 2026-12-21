@@ -52,7 +52,7 @@ HUD: vida, recurso, XP, Cinzas, poções, 5 habilidades com recarga, minimapa, o
 ## 9. Direção de arte e áudio
 - Paleta: carvão `#1a1512`, osso `#e8dcc0`, ocre `#c28a3a`, brasa `#e0662a`, sangue `#8c1c13`, cinza `#7a7a72`; cores de raridade sempre acompanhadas de ícone/forma. Títulos em Rye, texto em Bitter.
 - Tiles e sprites procedurais em canvas (offscreen) com paleta por bioma; capa, retratos, telas de chefe e ícones de UI em Pillow (`tools/gen_art.py`).
-- Áudio 100% sintetizado (`tools/gen_audio.py`): 7 músicas e ~25 efeitos em WAV 22.050 Hz; WebAudio com 3 barramentos (Música, Efeitos, Ambiente), limite de 16 efeitos simultâneos, mudo ao perder foco.
+- Áudio 100% sintetizado em tempo real no navegador (WebAudio, `src/audio/audio.js`, sem arquivos): 7 músicas e ~25 efeitos; 3 barramentos (master, música, efeitos), camada de percussão extra (`layerBus`) para chefe e andares do Covil, limite de 16 efeitos simultâneos em janela de 160 ms, mudo ao perder foco.
 
 ## 10. Métricas de sucesso
 Ver `docs/ESPECIFICACAO.md` §8 (metas de sessão, duração, TTK, poder 55/45, testes e fumaça). O jogo é considerado pronto quando o M6 fecha com todos os itens de `TASKS.md` marcados e verificados.

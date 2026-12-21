@@ -157,6 +157,10 @@ export function openInventory(app, startTab = 'equip') {
         detailCol.appendChild(el('div', { class: 'hint', text: 'Clique de novo no slot para guardar. Para vender ou desmontar, use a mochila.' }));
       }
     } else {
+      const cl0 = DATA.classById[c.classe];
+      detailCol.appendChild(el('div', { class: 'equip-portrait' },
+        el('img', { src: 'assets/img/retrato_' + c.classe + '.png', alt: 'Retrato de ' + cl0.nome }),
+        el('div', {}, el('b', { class: 'slot-name', text: c.nome }), el('div', { class: 'hint', text: `${cl0.nome} · Nível ${c.nivel}` }))));
       detailCol.appendChild(el('div', { class: 'hint', text: 'Clique num slot equipado para ver os detalhes e guardar o item. Clique num item da Mochila para equipar.' }));
       const cl = DATA.classById[c.classe];
       detailCol.appendChild(el('div', { class: 'class-note' },

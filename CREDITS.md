@@ -9,7 +9,7 @@ Projeto independente, sem relação com Blizzard Entertainment, Diablo ou qualqu
 - **Cinzas do Sertão** — GDD, especificação, textos, bilhetes e diálogos próprios, licença CC BY 4.0 (ver `LICENSE-DOCS`).
 
 ## Arte
-- **Arte procedural** (tiles, sprites, retratos, capa, telas de chefe, ícones de UI) — gerada por código próprio em `tools/` (Python/Pillow e Canvas 2D), licença MIT.
+- **Arte própria** — tiles e sprites em Canvas 2D e PNGs procedurais em `assets/img/` (`capa.png`, 3 retratos de classe, 4 telas de chefe, `ui_brasao.png`, `ui_ornato.png`), gerados por código próprio em `tools/gen_art.py` (Python/Pillow + NumPy, sem IA) e `src/` (Canvas 2D); obra do projeto sob licença CC BY 4.0 (ver `LICENSE-DOCS`).
 - **Fontes:**
   - **Rye** — Nicole Fally / Sorkin Type Co. — https://fonts.google.com/specimen/Rye — SIL Open Font License 1.1 (`assets/fonts/OFL-Rye.txt`) — acessada em 21/12/2026 — usada em títulos.
   - **Bitter** — Sol Matas e colaboradores — https://fonts.google.com/specimen/Bitter — SIL Open Font License 1.1 (`assets/fonts/OFL-Bitter.txt`) — acessada em 21/12/2026 — usada em textos e interface.
@@ -25,7 +25,7 @@ Projeto independente, sem relação com Blizzard Entertainment, Diablo ou qualqu
 - **skoll**: `fangs`, `goat`, `open-chest`, `raise-zombie`, `skeleton`
 - **willdabeast**: `round-shield`
 ## Áudio
-- **Efeitos sonoros (~25) e músicas (7)** — sintetizados por código próprio (`tools/gen_audio.py`, NumPy → WAV 22.050 Hz), licença MIT. O download dos pacotes da Kenney foi bloqueado; ver `DECISIONS.md` D7. Sem vozes.
+- **Efeitos sonoros (~25) e músicas (7)** — sintetizados em tempo real por código próprio no navegador (WebAudio em `src/audio/audio.js`, sem arquivos de áudio), licença MIT. O download dos pacotes da Kenney foi bloqueado; ver `DECISIONS.md` D7 e D23. Sem vozes.
 
 ## Tecnologias
 - JavaScript (ESM) e Canvas 2D — sem bibliotecas de terceiros em tempo de execução.

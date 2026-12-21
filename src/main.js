@@ -111,6 +111,7 @@ class App {
 
   newGame(slotIdx, data) {
     this.audio.init();
+    this.audio.play('click');
     const c = CH.createCharacter(data);
     this.save.slots[slotIdx] = c;
     this.save.meta.lastClass = c.classe;
@@ -206,6 +207,13 @@ class App {
       name = boss ? 'boss' : ((g.area && g.area.music) || 'vila_seca');
     } else if (ui.screen === 'city') name = 'cidade';
     if (name !== this.musicName) { this.musicName = name; this.audio.setMusic(name); }
+    // camada de percussão: Covil proporcional ao andar; chefe com tambor fixo
+    let layer = 0;
+    if (ui.screen === 'game') {
+      if (name === 'boss') layer = 0.75;
+      else if (g.isCovil) layer = Math.max(0.1, Math.min(1, (g.floor || 1) / 10));
+    }
+    this.audio.setLayer(layer);
     if (this.audio.ready) this.audio.update(dt);
   }
 
@@ -243,6 +251,11 @@ class App {
 
   bindInput() {
     const ui = this.ui, g = this.game;
+    // som de clique em botões, cartões de serviço e escolhas
+    document.addEventListener('click', (e) => {
+      const t = e.target && e.target.closest ? e.target.closest('button, .svc-card, .card.pick') : null;
+      if (t && !t.classList.contains('disabled') && !t.disabled) this.audio.play('click');
+    }, true);
     window.addEventListener('keydown', (e) => {
       if (ui.captureKey(e)) return;
       if (e.key === 'Tab') { e.preventDefault(); const top = ui.overlays[ui.overlays.length - 1]; if (ui.screen === 'game' && (!ui.overlays.length || (top && top.kind === 'map'))) ui.toggleMap(); return; }

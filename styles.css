@@ -43,8 +43,18 @@ b { color: #f4e9cf; }
 
 /* ---------- abertura / menu ---------- */
 .opening, .menu, .slots, .create { position: absolute; inset: 0; pointer-events: auto; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; background: radial-gradient(ellipse at 50% 30%, #3a1f12 0%, #1a1210 55%, #0b0807 100%); }
+.opening, .menu { background: linear-gradient(rgba(15, 10, 8, 0.5), rgba(11, 8, 7, 0.86)), url('assets/img/capa.png') center / cover no-repeat; }
 .opening::before, .menu::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.16) 0 2px, transparent 2px 9px); pointer-events: none; opacity: 0.5; }
-.title-wrap { position: relative; text-align: center; }
+.title-wrap { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.ui-brasao { width: clamp(64px, 8vw, 92px); height: auto; display: block; margin-bottom: 2px; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7)); }
+.ui-ornato { width: clamp(200px, 30vw, 340px); height: auto; display: block; margin: 2px auto 4px; }
+.p-portrait { width: 46px; height: 46px; border-radius: 6px; border: 1px solid var(--ocre); display: block; flex: none; }
+.slot-portrait { width: 44px; height: 44px; border-radius: 5px; display: block; object-fit: cover; }
+.class-portrait { float: left; width: 96px; height: 96px; border-radius: 7px; border: 1px solid var(--ocre); margin: 2px 14px 6px 0; }
+.boss-art { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto 10px; border: 1px solid var(--ocre); border-radius: 6px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.6); }
+.boss-intro { max-width: min(620px, 94vw); }
+.equip-portrait { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.equip-portrait img { width: 64px; height: 64px; border-radius: 6px; border: 1px solid var(--ocre); display: block; }
 .game-title { font-family: 'Rye', serif; font-weight: 400; font-size: clamp(38px, 7.5vw, 92px); color: var(--ouro); text-shadow: 0 4px 0 #000, 0 0 34px rgba(224, 102, 42, 0.55); line-height: 1.05; letter-spacing: 1px; }
 .game-sub { margin-top: 6px; color: #d9b98a; font-size: clamp(14px, 1.6vw, 20px); letter-spacing: 1.5px; text-transform: uppercase; }
 .aviso { position: relative; max-width: 640px; padding: 16px 22px; text-align: center; }

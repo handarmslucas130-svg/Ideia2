@@ -65,7 +65,9 @@ export class UI {
     this.setScreen('opening');
     this.root.appendChild(el('div', { class: 'opening' },
       el('div', { class: 'title-wrap' },
+        el('img', { class: 'ui-brasao', src: 'assets/img/ui_brasao.png', alt: '' }),
         el('div', { class: 'game-title', text: 'CINZAS DO SERTÃO' }),
+        el('img', { class: 'ui-ornato', src: 'assets/img/ui_ornato.png', alt: '' }),
         el('div', { class: 'game-sub', text: 'Um conto de cordel sombrio' })),
       el('div', { class: 'aviso panel' },
         el('h3', {}, 'Aviso — 16+'),
@@ -81,7 +83,9 @@ export class UI {
     const hasCovil = app.save.slots.some((c) => c && app.covilUnlockedFor(c));
     this.root.appendChild(el('div', { class: 'menu' },
       el('div', { class: 'title-wrap' },
+        el('img', { class: 'ui-brasao', src: 'assets/img/ui_brasao.png', alt: '' }),
         el('div', { class: 'game-title', text: 'CINZAS DO SERTÃO' }),
+        el('img', { class: 'ui-ornato', src: 'assets/img/ui_ornato.png', alt: '' }),
         el('div', { class: 'game-sub', text: 'Um conto de cordel sombrio' })),
       el('div', { class: 'menu-btns' },
         el('button', { class: 'btn primary big' + (hasAny ? '' : ' disabled'), onclick: () => hasAny && this.showSlots('continue') }, 'Continuar'),
@@ -100,7 +104,7 @@ export class UI {
     }
     const cl = DATA.classById[c.classe];
     return el('div', { class: 'slot-card' + (extra && extra.highlight ? ' hl' : '') },
-      el('div', { class: 'slot-ico' }, icon(CLASS_INTRO_BTN[c.classe] || 'crossed-swords')),
+      el('div', { class: 'slot-ico' }, el('img', { class: 'slot-portrait', src: 'assets/img/retrato_' + c.classe + '.png', alt: '' })),
       el('div', { class: 'slot-info' },
         el('div', { class: 'slot-name', text: c.nome }),
         el('div', { class: 'slot-sub', text: `${cl.nome} · Nível ${c.nivel} · ${DATA.balance.difficulty[c.dificuldade].nome}` }),
@@ -152,6 +156,7 @@ export class UI {
           el('span', { class: 'hint', text: `Recurso: ${c.resource.nome}` }),
           el('span', { class: 'hint', text: `Arma: ${(DATA.items.bases.arma[c.id] || {}).nome || c.arma}` })))),
         el('div', { class: 'class-detail panel' },
+          el('img', { class: 'class-portrait', src: 'assets/img/retrato_' + st.classe + '.png', alt: 'Retrato de ' + cl.nome }),
           el('p', {}, el('b', {}, 'Origem: '), cl.origem),
           ...cl.abertura.map((p) => el('p', { class: 'hint', text: p })),
           el('div', { class: 'skills-line' }, cl.skills.map((s) => el('span', { class: 'chip' }, icon(s.icon), ` ${s.nome}`)))),
@@ -235,7 +240,7 @@ export class UI {
 
     const xpFill = el('div', { class: 'xp-fill' });
     const topLeft = el('div', { class: 'hud-topleft' },
-      el('div', { class: 'portrait panel' }, icon(CLASS_INTRO_BTN[c.classe]), el('div', { class: 'portrait-txt' }, el('b', { class: 'p-name', text: c.nome }), el('span', { class: 'p-lvl', text: `Nível ${c.nivel}` }))),
+      el('div', { class: 'portrait panel' }, el('img', { class: 'p-portrait', src: 'assets/img/retrato_' + c.classe + '.png', alt: '' }), el('div', { class: 'portrait-txt' }, el('b', { class: 'p-name', text: c.nome }), el('span', { class: 'p-lvl', text: `Nível ${c.nivel}` }))),
       el('div', { class: 'xpbar' }, xpFill, el('span', { class: 'xp-txt' })));
     const topRight = el('div', { class: 'hud-topright' },
       el('div', { class: 'area-line' }, el('span', { class: 'area-name' }), el('span', { class: 'area-floor' })),
@@ -506,6 +511,7 @@ export class UI {
   }
 
   openNote(ev) {
+    this.app.audio.play('tick');
     const box = modal({ title: ev.titulo || 'Bilhete', cls: 'note', body: [el('p', { class: 'note-text', text: ev.texto })], onClose: () => this.popOverlay() });
     this.pushOverlay(box);
   }
@@ -538,6 +544,7 @@ export class UI {
       case 'bossIntro': {
         if (this.screen !== 'game') break;
         const box = modal({ title: ev.nome, sub: 'Chefe', cls: 'note boss-intro', closeLabel: 'Fechar', onClose: () => this.popOverlay(), body: [
+          el('img', { class: 'boss-art', src: 'assets/img/chefe_' + ev.id + '.png', alt: 'Arte de ' + ev.nome }),
           el('p', { class: 'note-text', text: ev.texto }),
           el('div', { class: 'modal-foot' }, el('button', { class: 'btn primary', onclick: () => this.popOverlay() }, 'Lutar')),
         ] });
@@ -545,10 +552,10 @@ export class UI {
         break;
       }
       case 'bossPhase': this.toast('O chefe se enfureceu!', 'warn', 2600); break;
-      case 'bossDead': if (ev.id !== 'cramulhao') this.toast('Chefe derrotado! O caminho de volta se abriu.', 'legend', 4000); break;
+      case 'bossDead': if (ev.id !== 'cramulhao') { app.audio.play('victory'); this.toast('Chefe derrotado! O caminho de volta se abriu.', 'legend', 4000); } break;
       case 'legendaryChosen': if (ev.item) this.toast(`Lendário: ${ev.item.nome}`, 'legend', 3800); break;
       case 'legendary': if (ev.item) this.toast(`Lendário: ${ev.item.nome}`, 'legend', 3800); break;
-      case 'ending': if (this.screen === 'game' || this.screen === 'city') this.showEnding(ev.id); break;
+      case 'ending': if (this.screen === 'game' || this.screen === 'city') { app.audio.play('victory'); this.showEnding(ev.id); } break;
       case 'death': break;
       default: break;
     }

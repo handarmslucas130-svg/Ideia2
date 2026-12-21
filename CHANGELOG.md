@@ -18,6 +18,18 @@ Formato baseado em Keep a Changelog. Versão do jogo = `version` de `data/balanc
 - Áudio será sintetizado por código (download da Kenney bloqueado) — D7.
 - Cidade como tela; escala de inimigos/armas ajustada; economia em `balance.json`; regras de sorte de raridade e afixos — D8 a D13 em `DECISIONS.md`.
 
+## [0.5.0] — M4 (arte e áudio finais) — 2026-12-21
+### Adicionado
+- Arte em “cordel sombrio” gerada por `tools/gen_art.py` (Pillow + NumPy, sem IA): `assets/img/capa.png` (1600×900), 3 retratos de classe (192×192), 4 telas de chefe (720×360), `ui_brasao.png` e `ui_ornato.png`.
+- Integração da arte: abertura e menu com capa, brasão e ornato; retratos em seleção de save, criar personagem, HUD e inventário; tela de chefe com arte no modal de introdução.
+- Áudio: camada de percussão extra (`layerBus`) para chefe e andares do Covil (`setLayer`), limite de 16 vozes por janela de 160 ms, efeitos novos `click`, `tick`, `victory` e `defeat`; clique global em botões/cartões, tique ao abrir bilhete, vitória ao derrotar chefe e ao escolher o final.
+
+### Decidido
+- Áudio 100% WebAudio sintetizado (revisão do D7): `tools/gen_audio.py` descartado, `assets/audio/` vazio — D23.
+
+### Verificado
+- No navegador: todas as imagens carregam (capa, retratos, chefes, brasão, ornato) e o áudio roda sem erros de console.
+
 ## [0.4.0] — M3 (menus, UI, save e ajustes) — 2026-12-21
 ### Corrigido
 - Ajustes: a opção de acessibilidade "segurar para atacar" (`holdToAttack`, padrão ligado) agora controla o ataque contínuo; desligada, cada clique no inimigo dá um golpe só (`cmdBasic(x, y, hold)` no motor). Saves anteriores com `holdToMove` são migrados.

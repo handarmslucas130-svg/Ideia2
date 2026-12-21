@@ -12,6 +12,8 @@ const TRACKS = {
   boss:        { bpm: 116, root: 73.42, scale: [0, 1, 3, 5, 7, 8, 10], wave: 'sawtooth', bass: 0.65, mel: 0.22, pad: 0.16, dens: 0.6 },
 };
 
+const IMPORTANT_SFX = new Set(['hurt', 'levelup', 'legendary', 'drop_lendario', 'boss_die', 'player_die', 'victory', 'defeat']);
+
 export class AudioSys {
   constructor() {
     this.ctx = null;
@@ -23,6 +25,8 @@ export class AudioSys {
     this.step = 0;
     this.nextT = 0;
     this.last = {};
+    this.voices = [];   // timestamps das vozes recentes (limite de 16 simultâneas)
+    this.layer = 0;     // 0..1: camada extra de percussão (Covil/boss)
   }
 
   init() {
@@ -35,6 +39,8 @@ export class AudioSys {
     this.sfxBus = c.createGain(); this.sfxBus.connect(this.master);
     this.musicBus = c.createGain(); this.musicBus.connect(this.master);
     this.ambBus = c.createGain(); this.ambBus.connect(this.master);
+    this.layerBus = c.createGain(); this.layerBus.connect(this.musicBus);
+    this.layerBus.gain.value = 0;
     // buffer de ruído reaproveitado
     const len = Math.floor(c.sampleRate * 1.5);
     const buf = c.createBuffer(1, len, c.sampleRate);
@@ -56,6 +62,11 @@ export class AudioSys {
     this.applyVolumes();
   }
   setMuted(m) { this.muted = !!m; this.applyVolumes(); }
+  setLayer(v) {
+    const nv = Math.max(0, Math.min(1, v || 0));
+    if (Math.abs(nv - this.layer) < 0.01) return;
+    this.layer = nv;
+  }
   applyVolumes() {
     if (!this.ctx) return;
     const g = (v) => Math.pow(Math.max(0, Math.min(100, v)) / 100, 1.6) * (this.muted ? 0 : 1);
@@ -64,6 +75,7 @@ export class AudioSys {
     this.sfxBus.gain.setTargetAtTime(g(this.vol.sfx) * 0.9, t, 0.05);
     this.musicBus.gain.setTargetAtTime(g(this.vol.music) * 0.75, t, 0.08);
     this.ambBus.gain.setTargetAtTime(g(this.vol.amb) * 0.5, t, 0.1);
+    if (this.layerBus) this.layerBus.gain.setTargetAtTime(0.9 * (this.muted ? 0 : 1), t, 0.15);
   }
 
   // ---------- música procedural ----------
@@ -100,6 +112,14 @@ export class AudioSys {
     if (bar === 0) {
       const f = tr.root * 2 * Math.pow(2, sc[(step / 16 | 0) % sc.length] / 12);
       this.note(f * 1.5, t, dur * 14, 'sine', tr.pad * 0.22, { attack: 0.6, cutoff: 1400, bus: this.musicBus });
+    }
+    // camada de percussão (Covil/boss): bumbo, caixa seca e tambor grave
+    if (this.layer > 0) {
+      const L = this.layer;
+      if (bar % 4 === 0) this.note(tr.root * 0.5, t, dur * 1.1, 'sine', 0.5 * L, { to: 42, attack: 0.004, bus: this.layerBus });
+      if (bar % 4 === 2) this.noise(t, 0.09, 0.16 * L, { filter: 'highpass', freq: 3200, attack: 0.003, bus: this.layerBus });
+      if (bar % 8 === 6) this.note(tr.root * 0.75, t, dur * 0.9, 'triangle', 0.34 * L, { to: 55, attack: 0.004, bus: this.layerBus });
+      if (bar % 16 === 14) this.note(tr.root * 0.6, t, dur * 1.8, 'sawtooth', 0.3 * L, { to: 38, cutoff: 500, attack: 0.006, bus: this.layerBus });
     }
     // melodia: notas da escala com densidade por faixa
     const h = (Math.sin((step + 1) * 12.9898 + tr.root) * 43758.5453) % 1;
@@ -153,6 +173,12 @@ export class AudioSys {
     const now = performance.now();
     if (this.last[id] && now - this.last[id] < 35) return; // evita empilhamento no mesmo quadro
     this.last[id] = now;
+    // limite de 16 vozes simultâneas (janela de 160 ms); sons importantes sempre tocam
+    this.voices = this.voices.filter((v) => now - v < 160);
+    if (!IMPORTANT_SFX.has(id)) {
+      if (this.voices.length >= 16) return;
+      this.voices.push(now);
+    }
     switch (id) {
       case 'slash': this.noise(t, 0.11, 0.22, { filter: 'bandpass', freq: 1400, to: 500, q: 1.2 }); this.note(320, t, 0.08, 'triangle', 0.08, { to: 160 }); break;
       case 'slash_heavy': this.noise(t, 0.18, 0.3, { filter: 'bandpass', freq: 900, to: 240, q: 1.0 }); this.note(180, t, 0.14, 'sawtooth', 0.1, { to: 70 }); break;
@@ -195,6 +221,18 @@ export class AudioSys {
       case 'debt': this.note(110, t, 0.8, 'sawtooth', 0.26, { cutoff: 700, attack: 0.03 }); this.note(164.8, t, 0.8, 'sawtooth', 0.16, { cutoff: 700, attack: 0.03 }); break;
       case 'lead': this.note(880, t, 0.4, 'sine', 0.12, { attack: 0.01 }); this.note(1320, t + 0.12, 0.5, 'sine', 0.08); break;
       case 'error': this.note(150, t, 0.13, 'square', 0.1, { cutoff: 900 }); break;
+      case 'click': this.note(720, t, 0.045, 'triangle', 0.1, { to: 560 }); break;
+      case 'tick': this.noise(t, 0.035, 0.12, { filter: 'highpass', freq: 2600, attack: 0.002 }); this.note(1100, t, 0.03, 'triangle', 0.06); break;
+      case 'victory':
+        [392, 523, 659, 784, 1047].forEach((f, i) => this.note(f, t + i * 0.11, 0.55, 'triangle', 0.18, { attack: 0.01 }));
+        [196, 262].forEach((f) => this.note(f, t, 1.3, 'sawtooth', 0.12, { cutoff: 900, attack: 0.03 }));
+        this.note(1568, t + 0.62, 1.0, 'sine', 0.12, { attack: 0.05 });
+        this.noise(t + 0.55, 0.9, 0.08, { filter: 'highpass', freq: 4000, attack: 0.15 });
+        break;
+      case 'defeat':
+        [440, 392, 330, 262, 196].forEach((f, i) => this.note(f, t + i * 0.16, 0.7, 'triangle', 0.16, { attack: 0.02 }));
+        this.note(98, t, 1.6, 'sawtooth', 0.16, { cutoff: 500, attack: 0.05 });
+        break;
       default: this.note(440, t, 0.08, 'triangle', 0.08); break;
     }
   }
