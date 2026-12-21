@@ -149,7 +149,7 @@ export class Game {
     // Objetos
     const start = d.playerStart;
     this.objects.push({ id: this.uid(), kind: 'rest', x: start.x, y: start.y, used: false });
-    this.objects.push({ id: this.uid(), kind: 'exit', x: start.x, y: start.y, active: covil ? false : false, used: false });
+    this.objects.push({ id: this.uid(), kind: 'exit', x: start.x, y: start.y, active: false, used: false });
     for (const c of d.chests) {
       let tier = c.tier;
       if (covil && c.boss) tier = 'raro';
@@ -267,7 +267,7 @@ export class Game {
     const dmg = def.dmg * (1 + b.enemy.dmgGrowth * (lvl - 1)) * d.dmgMul;
     const e = {
       eid: this.uid(), type, def, kind: 'boss', x, y, r: def.radius, hp, hpMax: hp, dmg, speed: def.speed,
-      level: lvl, elite: false, isBoss: true, awake: false, dead: false, deadT: 0,
+      level: lvl, elite: false, isBoss: true, awake: false, introShown: false, dead: false, deadT: 0,
       cd: 1.2, state: 'idle', stunT: 0, slowT: 0, slowPct: 0, markT: 0, dots: [], hitFlash: 0, facing: 0, moving: false, walkT: 0,
       phase: 1, debt: 0, enraged: false, dmgBonus: 1,
       attacks: def.attacks.map((a) => ({ ...a })), atkCds: def.attacks.map((a) => a.cd * 0.6), atkNext: 0, think: 0.6,
@@ -370,7 +370,6 @@ export class Game {
     let durBonus = 0;
     if (def.id === 'jag_3' && this.hasLead('bota_couro')) cd = Math.max(0.1, cd - b.legendary.botaRasteiraCd);
     if (def.id === 'jag_4' && this.hasLead('bruaca')) durBonus = b.legendary.bruacaDur;
-    if (def.id === 'cac_3' && this.hasLead('luvas_polvora')) { /* raio 2x e recurso por abate */ }
     if (def.id === 'rez_1' && this.hasLead('rosario_osso')) durBonus = b.legendary.rosarioDur;
     const speedMul = 1 + Math.max(-0.9, st.atkSpeedPct);
     p.cds[def.id] = cd / speedMul;
@@ -380,7 +379,7 @@ export class Game {
     const sx = p.x + Math.cos(dir) * 0.35, sy = p.y + Math.sin(dir) * 0.35;
     const kind = def.kind;
     if (kind === 'cone') {
-      const range = def.range + (def.basico ? 0 : 0);
+      const range = def.range;
       this.hitCone(sx, sy, dir, range, def.angle, mult, { mark: !!def.mark, skillId: def.id, basic: !!def.basico, melee: true });
       this.fx.push({ type: 'cone', x: p.x, y: p.y, angle: dir, range, angleSpan: deg(def.angle), t: 0, dur: 0.22, color: this.char.cor || '#e0662a' });
       this.emit('sound', { id: def.basico ? 'slash' : 'slash_heavy' });
@@ -456,8 +455,6 @@ export class Game {
       this.fx.push({ type: 'cone', x: p.x, y: p.y, angle: dir, range, angleSpan: deg(def.angle), t: 0, dur: 0.35, color: '#e8f0d0' });
       this.emit('sound', { id: 'gust' });
       this.camShake = Math.max(this.camShake, 0.1);
-    } else if (kind === 'dash') {
-      // não usado atualmente
     }
     return true;
   }
@@ -476,7 +473,7 @@ export class Game {
     const st = this.pstats; const b = B();
     let bonus = 1 + st.dmgPct;
     if (target && target.markT > 0) bonus += CH.talentSum(this.char, 'dmgMarked');
-    if (opts.crowd && target && this.enemies.length > 0) bonus += 0;
+    if (opts.crowd && target && (target.slowT > 0 || target.stunT > 0)) bonus += CH.talentSum(this.char, 'dmgCrowd');
     const crit = this.rng.chance(st.critChance);
     const lvlMul = 1 + b.level.dmgPerLevelPct * (this.char.nivel - 1);
     let dmg = st.weaponDmg * mult * lvlMul * bonus * (crit ? st.critMult : 1);
@@ -509,12 +506,13 @@ export class Game {
   // Aplica uma habilidade do jogador a um inimigo (dano + status + recursos + lendários)
   hitEnemyWithSkill(e, mult, opts = {}) {
     if (e.dead) return;
+    if (!opts.basic) opts = { ...opts, crowd: true };
     const { dmg, crit } = this.calcPlayerDamage(mult, e, opts);
     const dealt = this.applyEnemyDamage(e, dmg, { crit, direct: true, melee: !!opts.melee, basic: !!opts.basic });
     if (opts.mark) { if (!e.dead) e.markT = B().mark.duration; else e.markedOnDeath = true; }
     if (opts.stun && !e.dead) { e.stunT = Math.max(e.stunT, opts.stun); if (e.isBoss) e.stunT = Math.max(e.stunT, opts.stun * 0.5); }
     // Lifesteal
-    const ls = this.pstats.lifestealPct + CH.talentSum(this.char, 'lifeOnHit') * (opts.basic ? 0 : 0);
+    const ls = this.pstats.lifestealPct;
     if (ls > 0 && dealt > 0) this.healPlayer(dealt * ls);
     if (opts.basic && this.pstats.onBasicHit > 0) this.addResource(this.pstats.onBasicHit);
     if (opts.basic && CH.talentSum(this.char, 'lifeOnHit') > 0) this.healPlayer(this.pstats.hpMax * CH.talentSum(this.char, 'lifeOnHit'));
@@ -560,14 +558,6 @@ export class Game {
         if (this.hasLead('terco_promessa')) this.healPlayer(this.pstats.hpMax * b.legendary.tercoHealPct);
       }
       if (e.phase === 1 && e.hp <= e.hpMax * ((e.def.phase2 && e.def.phase2.at) || 0.5)) this.enterPhase2(e);
-    }
-    // Espinhos do Covil
-    if (this.mod.id === 'espinhos' && opts.melee && !e.isBoss && dmg > 0) {
-      // refletido em hurtPlayer para não recursar
-      if (this.player && !this.player.dead) this.rawPlayerDamage(dmg * 0.1, e);
-    }
-    if (this.hasLead('bruaca') && this.player && this.player.buffs.brado && this.player.buffs.brado.t > 0 && opts.fromEnemy) {
-      // reflexão tratada em hurtPlayer (ref) — manter simples
     }
     if (e.hp <= 0) { this.killEnemy(e, opts); return dmg; }
     return dmg;
@@ -624,9 +614,8 @@ export class Game {
     gmul += mod.lootPct || 0;
     gold = Math.max(1, Math.round(gold * gmul));
     this.spawnPickup({ kind: 'gold', x: e.x, y: e.y, amount: gold });
-    // Recurso por abate de marcado / luvas de pólvora
-    if (marked) this.addResource(this.isCovil ? 20 : 20);
-    if (e.isBoss) { /* sem recurso extra */ }
+    // Recurso por abate de marcado
+    if (marked) this.addResource(b.mark.resourceOnKill[this.char.classe] || 0);
     // Drops
     const dropChance = b.itemDropChance + (e.elite ? b.eliteDropBonus : 0) + (mod.lootPct || 0) * 0.5;
     if (!e.isBoss && this.rng.chance(dropChance)) {
@@ -1148,7 +1137,13 @@ export class Game {
         if (d < rng) {
           // só desperta se houver caminho livre (sem parede no meio)
           const fd = this.flow ? this.flow[Math.floor(e.y) * this.dungeon.w + Math.floor(e.x)] : -1;
-          if (fd >= 0 && fd <= d * 1.9 + 3.5) e.awake = true; else { e.moving = false; continue; }
+          if (fd >= 0 && fd <= d * 1.9 + 3.5) {
+            e.awake = true;
+            if (e.isBoss && !e.introShown) {
+              e.introShown = true;
+              this.emit('bossIntro', { id: e.def.id, nome: e.def.nome, texto: DATA.texts.chefes[e.def.id] || '' });
+            }
+          } else { e.moving = false; continue; }
         } else { e.moving = false; continue; }
       }
       if (!e.isBoss && d > 15) { e.awake = false; e.moving = false; e.state = 'idle'; e.windup = 0; continue; }
@@ -1391,9 +1386,10 @@ export class Game {
           if (Math.hypot(e.x - z.x, e.y - z.y) <= z.r + e.r) {
             z.t = z.dur + 1;
             const r = z.r * (z.luvas ? 1 : 1.35);
+            const slowDef = DATA.skillById[z.skillId]; const slowPct = (slowDef && slowDef.slow) || 0.3;
             for (const o of this.enemies) if (!o.dead && Math.hypot(o.x - z.x, o.y - z.y) <= r + o.r) {
               this.hitEnemyWithSkill(o, z.mult, { skillId: z.skillId, melee: false });
-              if (!o.dead) { o.slowT = 2; o.slowPct = 0.3; }
+              if (!o.dead) { o.slowT = 2; o.slowPct = slowPct; }
             }
             this.fx.push({ type: 'burst', x: z.x, y: z.y, radius: r, t: 0, dur: 0.3, color: '#c9c2b0' });
             this.emit('sound', { id: 'trap_hit' });

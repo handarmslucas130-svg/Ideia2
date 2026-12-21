@@ -18,6 +18,18 @@ Formato baseado em Keep a Changelog. Versão do jogo = `version` de `data/balanc
 - Áudio será sintetizado por código (download da Kenney bloqueado) — D7.
 - Cidade como tela; escala de inimigos/armas ajustada; economia em `balance.json`; regras de sorte de raridade e afixos — D8 a D13 em `DECISIONS.md`.
 
+## [0.3.0] — M2 (todo o conteúdo) — 2026-12-21
+### Adicionado
+- Recurso por abate de inimigo marcado por classe (`mark.resourceOnKill` em `data/balance.json`: Jagunço 20, Caçador 25, Rezadeira 20), inclusive no Covil.
+- Passivas: `dmgCrowd` (Isca, +10% dano contra inimigos lentos ou atordoados por ponto) aplicada automaticamente nas habilidades; `lifeOnHit` (Sangue-Frio) cura 1% da vida máxima por acerto básico, sem curar em dobro.
+- Modal de introdução de chefe (`bossIntro`): overlay travado com o texto do chefe e botão "Lutar", uma vez por chefe ao despertar.
+- Escolha final do Cramulhão (`ending`) com o texto `cramulhao_derrota` e os dois finais (Quitar a Dívida / Tomar o Lugar).
+- `tools/sim.mjs`: simulação de balanceamento (poder por origem, luta contra chefe com bot, `--poder`, `--classe`, `--boss`, `--dif`, `--secs`).
+- `tests/m2.test.mjs`: 9 testes de conteúdo (total 18).
+
+### Decidido
+- D17 a D21 em `DECISIONS.md` (passivas, recurso de marcado, intro de chefe, final, bot de simulação).
+
 ## [0.2.0] — M1 (protótipo jogável) — 2026-12-21
 ### Adicionado
 - Motor de jogo DOM-free (`src/game.js`): áreas, fluxo de masmorra, IA por campo de fluxo (aggro 9 com linha de visão, leash 15), ataque básico e habilidades, projéteis, status, loot no chão, XP/nível, Cinzas, Dívida do chefe, morte/renascimento, Covil Eterno, eventos de jogo e save/load automático.

@@ -27,11 +27,13 @@ Status: `[ ]` a fazer · `[~]` em andamento · `[x]` feito e verificado.
 Evidência do M1 (navegador, Chromium via preview): chefe Mula-sem-Cabeça morto em 39,7 s → baú → escolha de lendário → item equipado; portal E → cidade; Ferreiro/Boticário/Benzedeira/Portal/Bilhetes; Dívida do Velho; respec; Covil Eterno (entrar, abandonar); Ajustes (sliders, teclas, exportar/importar); Créditos; final (Quitar a Dívida → epílogo → menu); morte → MORTO → Espaço → renascido (50% vida, −10% Cinzas, área recriada); nota, altar (+15% dano), descanso e Cofre (3 ondas, 5 pendentes).
 
 ## M2 — Todo o conteúdo
-- [ ] 3 classes e 15 habilidades, 2 ramos × 3 passivas, respec
-- [ ] 12 inimigos, 4 chefes (2 fases, Dívida), 4 áreas e 2 finais
-- [ ] 12 lendários, 8 afixos, 7 slots, baús, bilhetes, Altar, Cofre, Dívida do Velho
-- [ ] Covil Eterno (10 andares, 6 modificadores), 3 dificuldades, lojas do Ferreiro e Boticário
-- [ ] Testes de lógica completos + simulação de balanceamento
+- [x] 3 classes e 15 habilidades, 2 ramos × 3 passivas, respec
+- [x] 12 inimigos, 4 chefes (2 fases, Dívida), 4 áreas e 2 finais
+- [x] 12 lendários, 8 afixos, 7 slots, baús, bilhetes, Altar, Cofre, Dívida do Velho
+- [x] Covil Eterno (10 andares, 6 modificadores), 3 dificuldades, lojas do Ferreiro e Boticário
+- [x] Testes de lógica completos + simulação de balanceamento
+
+Evidência do M2: `node --test tests/*.test.mjs` → 18/18 verdes (9 novos em `tests/m2.test.mjs`: passivas `dmgCrowd`/`lifeOnHit`, recurso por abate de marcado com `mark.resourceOnKill`, Dívida, fases de chefe, 2 finais, Covil); `node tools/build.mjs` ok; `tools/sim.mjs` criado e rodado (`--poder`, `--boss`, `--secs`). No navegador (1280×720): intro do chefe (modal travado, "Lutar", 1× por chefe), escolha final do Cramulhão (texto `cramulhao_derrota`, Quitar/Tomar), epílogo do final `quitar` salvo em `meta.endings`, sem erros no console. O bot do `sim.mjs` não vence chefes na faixa de nível — calibragem de TTK/poder fica no M5 (ver DECISIONS D21).
 
 ## M3 — Menus, UI, save e ajustes
 - [ ] 12 telas da especificação (título, seleção de save, criar personagem, cidade, masmorra/HUD, inventário, personagem/talentos, mapa, ferreiro, boticário, benzedeira, fim/créditos)

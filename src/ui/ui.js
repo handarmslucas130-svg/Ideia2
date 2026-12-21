@@ -477,6 +477,7 @@ export class UI {
       const f = DATA.texts.final;
       const box = el('div', { class: 'panel modal ending' });
       box.appendChild(el('div', { class: 'modal-head' }, el('div', {}, el('div', { class: 'modal-title', text: 'O Cramulhão caiu' }), el('div', { class: 'modal-sub', text: 'O que você faz com a herança do Velho?' }))));
+      if (DATA.texts.cramulhao_derrota) box.appendChild(el('div', { class: 'modal-body' }, el('p', { class: 'note-text', text: DATA.texts.cramulhao_derrota })));
       const opts = el('div', { class: 'lead-options two' });
       for (const id of ['quitar', 'tomar']) {
         opts.appendChild(el('button', { class: 'lead-option', onclick: () => { this.clearChoiceModal(); g.chooseEnding(id); } },
@@ -532,6 +533,15 @@ export class UI {
       case 'levelup': {
         const ups = ev.ups && ev.ups.length ? ` Aprenda talentos em Personagem (${keyLabel(app.save.settings.keymap.char)}).` : '';
         this.toast(`Subiu para o nível ${ev.level}!${ups}`, 'levelup', 4200);
+        break;
+      }
+      case 'bossIntro': {
+        if (this.screen !== 'game') break;
+        const box = modal({ title: ev.nome, sub: 'Chefe', cls: 'note boss-intro', closeLabel: 'Fechar', onClose: () => this.popOverlay(), body: [
+          el('p', { class: 'note-text', text: ev.texto }),
+          el('div', { class: 'modal-foot' }, el('button', { class: 'btn primary', onclick: () => this.popOverlay() }, 'Lutar')),
+        ] });
+        this.pushOverlay(box, null, { locked: true });
         break;
       }
       case 'bossPhase': this.toast('O chefe se enfureceu!', 'warn', 2600); break;

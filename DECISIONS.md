@@ -51,3 +51,27 @@ Decisões tomadas durante a execução autônoma (Fase 2), além das D1–D6 da 
 - `App.toast` delega para `UI.toast`; sem ele, o `rerender` das lojas abortava com exceção e mostrava Cinzas antigas.
 - "Sair" no menu chama `window.close()`; quando o navegador bloqueia, aparece um toast explicando para fechar a aba.
 - Rebind de teclas grava em `save.settings.keymap` (ex.: `h1: "g"`), usado pelo HUD e pelos atalhos.
+
+## D17 — Passivas `dmgCrowd` (Isca) e `lifeOnHit` (Sangue-Frio)
+- **Contexto:** `classes.json` define Isca como "+10% dano contra inimigos lentos ou atordoados por ponto" (`stat: dmgCrowd`) e Sangue-Frio como "Cura 1% da vida por acerto corpo a corpo por ponto" (`stat: lifeOnHit`). Nenhuma das duas tinha efeito no motor do M1.
+- **Decisão:** `dmgCrowd` multiplica o dano das habilidades (e do básico) apenas contra inimigos com `slowT > 0` ou `stunT > 0`; em `hitEnemyWithSkill` o modificador `crowd: true` é aplicado automaticamente quando `!opts.basic`. `lifeOnHit` cura `hpMax × talentSum('lifeOnHit')` (1%/ponto) por acerto do ataque básico; a linha de `lifestealPct` não é somada duas vezes (o básico não aplica `lifestealPct` além do próprio `lifeOnHit`).
+- **Consequência:** os talentos passam a ter efeito real sem novo dado de balanceamento; os valores vêm só de `classes.json`.
+
+## D18 — Recurso por abate de inimigo marcado
+- **Contexto:** a especificação diz que abater um inimigo marcado devolve recurso, mas a quantidade não estava em `classes.json`.
+- **Decisão:** `balance.json → mark.resourceOnKill` (`jagunco: 20`, `cacador: 25`, `rezadeira: 20`), aplicado em `killEnemy` também no Covil Eterno.
+- **Consequência:** o número fica em `data/balance.json`, ajustável no M5 sem tocar no código.
+
+## D19 — Diálogo de chefe (modal de introdução)
+- **Contexto:** os textos de chefe (`DATA.texts.chefes[id]`) existiam desde o M0, mas não apareciam ao acordar o chefe.
+- **Decisão:** ao despertar um chefe pela primeira vez naquela área (`e.introShown`), o motor emite `bossIntro` e a UI abre um modal travado (pausa o jogo enquanto aberto) com nome, texto do chefe e botão "Lutar" (além do ✕ com rótulo "Fechar"). Aparece 1× por chefe por área.
+- **Consequência:** o jogador é avisado antes do combate; recarregar o save recomeça a área e o modal aparece de novo.
+
+## D20 — Escolha final do Cramulhão
+- **Decisão:** ao matar o Cramulhão fora do Covil, a fila de escolhas recebe `legendary` (primeira vitória) e em seguida `ending`. O modal de final mostra o título "O Cramulhão caiu" e usa o texto `cramulhao_derrota`; os botões "Quitar a Dívida" e "Tomar o Lugar" chamam `chooseEnding(id)`, que grava `char.final`, `save.meta.endings` e mostra o epílogo (`ui.showEnding`). Com os dois finais no save, `campanha` fica verdadeira.
+- **Consequência:** os dois finais e o epílogo são alcançáveis sem sair da área; o botão "Voltar ao menu" e "Créditos" do epílogo seguem o fluxo do M1.
+
+## D21 — Simulação de chefes no `tools/sim.mjs`
+- **Contexto:** o bot do `sim.mjs` (sem esquiva humana perfeita) morre repetidamente para adds e telegrafias na faixa de nível prevista e, com `respawn()`, a área recomeça com o chefe em 100% de vida. Resultado atual: 0/12 vitórias automáticas em 120 s (Vila Seca/Cabra), Jagunço nv 9 vence a Mula-sem-Cabeça em 76,1 s com 7 mortes. A análise do motor (`tmp/dbg.mjs`): o dano do jogador está correto (chefe de 100% a 63% em 9 s); o bot recebe golpes dos adds e do chefe.
+- **Decisão:** não gastar mais tempo no bot agora; registrar o resultado como sinal de balanceamento para o M5, quando TTK, dano dos adds e poder por origem (equipamento hoje domina em níveis altos: 93,2% no nv 20 vs. alvo 55/45) serão calibrados em `data/*.json` e medidos com `tools/sim.mjs`.
+- **Consequência:** `--poder` funciona hoje (mede a divisão equipamento/nível); `runBoss` serve de teste de fumaça até o ajuste do M5.

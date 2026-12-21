@@ -136,7 +136,12 @@
     "goldPerKill": [
       4,
       9
-    ]
+    ],
+    "resourceOnKill": {
+      "jagunco": 20,
+      "cacador": 25,
+      "rezadeira": 20
+    }
   },
   "debt": {
     "max": 100,
