@@ -1,0 +1,294 @@
+{
+  "version": 1,
+  "difficulty": {
+    "vaqueiro": {
+      "nome": "Vaqueiro",
+      "desc": "Inimigos mais fracos e menos loot. Para conhecer o sertão.",
+      "hpMul": 0.8,
+      "dmgMul": 0.8,
+      "lootMul": 0.8,
+      "xpMul": 1
+    },
+    "cabra": {
+      "nome": "Cabra",
+      "desc": "A experiência padrão.",
+      "hpMul": 1,
+      "dmgMul": 1,
+      "lootMul": 1,
+      "xpMul": 1
+    },
+    "inferno": {
+      "nome": "Inferno",
+      "desc": "Inimigos mais fortes e loot melhor.",
+      "hpMul": 1.3,
+      "dmgMul": 1.3,
+      "lootMul": 1.3,
+      "xpMul": 1.2
+    }
+  },
+  "xpTable": [
+    150,
+    250,
+    350,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1500,
+    1900,
+    2300,
+    2700,
+    3200,
+    3600,
+    4100,
+    4700,
+    5400,
+    6000
+  ],
+  "level": {
+    "max": 20,
+    "hpPerLevel": 10,
+    "dmgPerLevelPct": 0.45,
+    "talentPerLevel": 1
+  },
+  "skills": {
+    "maxLevel": 5,
+    "levelDmgPct": 0.12,
+    "unlock": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "branches": {
+      "maxPoints": 5,
+      "perBranch": 3
+    }
+  },
+  "crit": {
+    "chance": 0.05,
+    "mult": 1.5
+  },
+  "resistCap": 0.75,
+  "dropRates": {
+    "comum": 0.55,
+    "incomum": 0.3,
+    "raro": 0.13,
+    "lendario": 0.02
+  },
+  "rarityOrder": [
+    "comum",
+    "incomum",
+    "raro",
+    "lendario"
+  ],
+  "itemLevelRange": 2,
+  "itemDropChance": 0.34,
+  "eliteDropBonus": 0.25,
+  "potionDropChance": 0.07,
+  "sellMult": {
+    "comum": 4,
+    "incomum": 6,
+    "raro": 9,
+    "lendario": 12
+  },
+  "salvagePct": 0.6,
+  "upgrade": {
+    "costMult": 40,
+    "max": 5,
+    "bonusPct": 0.04
+  },
+  "weaponBase": 12,
+  "weaponGrowth": 1.022,
+  "potion": {
+    "charges": 3,
+    "healPct": 0.35,
+    "duration": 2,
+    "price": 30
+  },
+  "death": {
+    "goldLossPct": 0.1,
+    "reviveHpPct": 0.5,
+    "respawnDelay": 1.5
+  },
+  "respec": {
+    "base": 150,
+    "perUsePct": 0.5
+  },
+  "elite": {
+    "chance": 0.12,
+    "hpMul": 2.2,
+    "dmgMul": 1.3,
+    "radius": 1.15
+  },
+  "dodge": {
+    "charges": 2,
+    "recharge": 3,
+    "iframes": 0.25,
+    "speed": 9,
+    "duration": 0.22
+  },
+  "mark": {
+    "goldBonusPct": 0.5,
+    "duration": 8,
+    "goldPerKill": [
+      4,
+      9
+    ],
+    "resourceOnKill": {
+      "jagunco": 20,
+      "cacador": 25,
+      "rezadeira": 20
+    }
+  },
+  "debt": {
+    "max": 100,
+    "stun": 3,
+    "dmgBonusPct": 0.3,
+    "perPctHp": 1
+  },
+  "boss": {
+    "firstKillChoices": 3,
+    "dropLuckRolls": 1,
+    "awakeRange": 11
+  },
+  "covil": {
+    "floors": 10,
+    "scalePerFloor": 0.15,
+    "rooms": [
+      5,
+      7
+    ],
+    "enemiesPerRoom": [
+      3,
+      5
+    ],
+    "chestTier": "raro",
+    "modifiers": [
+      {
+        "id": "sanguessugas",
+        "nome": "Sanguessugas",
+        "desc": "Inimigos curam 10% do dano causado.",
+        "siphonPct": 0.1
+      },
+      {
+        "id": "nevoa",
+        "nome": "Névoa Densa",
+        "desc": "A visão fica fechada por uma névoa escura."
+      },
+      {
+        "id": "furia",
+        "nome": "Fúria",
+        "desc": "Inimigos causam +25% de dano; loot +25%.",
+        "dmgPct": 0.25,
+        "lootPct": 0.25
+      },
+      {
+        "id": "correria",
+        "nome": "Correria",
+        "desc": "Inimigos se movem +25% mais rápido; inimigos têm −15% de vida.",
+        "speedPct": 0.25,
+        "hpPct": -0.15
+      },
+      {
+        "id": "fartura",
+        "nome": "Fartura",
+        "desc": "+50% de elites; loot +30%.",
+        "elitePct": 0.5,
+        "lootPct": 0.3
+      },
+      {
+        "id": "peso_morto",
+        "nome": "Peso Morto",
+        "desc": "Você ataca 15% mais devagar; +30% de XP.",
+        "atkSpeedPct": -0.15,
+        "xpPct": 0.3
+      }
+    ]
+  },
+  "enemy": {
+    "hpGrowth": 0.45,
+    "dmgGrowth": 0.18,
+    "packExtra": 2,
+    "packChance": 0.5,
+    "aggroRange": 9,
+    "deathFade": 0.6
+  },
+  "moveSpeed": {
+    "jagunco": 4.2,
+    "cacador": 4.7,
+    "rezadeira": 4.4
+  },
+  "enemyXp": {
+    "base": 10,
+    "perLevel": 5,
+    "eliteMul": 2,
+    "bossBase": 150,
+    "bossPerLevel": 60,
+    "finalBoss": 1000
+  },
+  "economy": {
+    "missionRareCount": 3,
+    "missionGold": 200,
+    "missionChoices": 3,
+    "chests": [
+      3,
+      5
+    ],
+    "notesPerArea": 2,
+    "hatchGuaranteedBossRare": true
+  },
+  "events": {
+    "altar": {
+      "dur": 180,
+      "choices": [
+        "dano",
+        "vida",
+        "resistencia"
+      ],
+      "danoPct": 0.15,
+      "vidaPct": 0.15,
+      "resistPct": 0.2
+    },
+    "cofre": {
+      "waves": 3,
+      "enemiesPerWave": [
+        3,
+        5
+      ],
+      "items": 2,
+      "gold": [
+        20,
+        45
+      ]
+    },
+    "bencaoAmuletoMult": 2
+  },
+  "legendary": {
+    "facaoBilheteEvery": 3,
+    "facaoBilheteCost": 10,
+    "facaoBilheteRadius": 2.2,
+    "bruacaDur": 4,
+    "bruacaReflectPct": 0.15,
+    "botaRasteiraCd": 2,
+    "botaRasteiraStun": 0.5,
+    "espingardaDanoPct": 0.25,
+    "luvasRaioMult": 2,
+    "luvasCostOnKill": 10,
+    "chapeuPierce": 2,
+    "rosarioDur": 3,
+    "veuResistPct": 0.1,
+    "veuDur": 4,
+    "tercoHealPct": 0.3,
+    "botinaCharges": 1,
+    "anelGoldPct": 0.75,
+    "amuletoPotionPct": 0.15
+  },
+  "marcaBencao": {
+    "danoPct": 0
+  },
+  "bagSize": 40,
+  "maxEnemiesOnScreen": 150
+}

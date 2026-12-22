@@ -1,0 +1,98 @@
+{
+  "aviso": "Contém violência, sangue e temas de horror. 16+. Projeto independente, sem relação com Blizzard ou Diablo. Inspirado no folclore brasileiro, com interpretação própria.",
+  "tutorial": "Clique no chão para andar. Clique num inimigo para atacar. Botão direito usa sua habilidade principal. Teclas 1 a 4 abrem as outras. Q toma poção, Espaço esquiva, I abre o inventário. Segure o botão para andar ou atacar sem parar.",
+  "cidade": {
+    "nome": "Almas Novas",
+    "sub": "A única sombra com telhado no meio do sertão.",
+    "portal": "A estrada segue para {area}. A vila confia que o senhor cobra o que ela não pagou."
+  },
+  "benzedeira": {
+    "nome": "Dona Santinha",
+    "titulo": "Benzedeira",
+    "falas": [
+      "Foi a santa que me mandou te chamar, filho. Faz quarenta ano que Almas Novas parou de pagar a promessa — e o Cramulhão começou a cobrar uma alma por ano. Vai lá e cobra de volta.",
+      "A Vila Seca é o quintal da capela. O Cramulhão mandou a Mula-sem-Cabeça pastar no cemitério. Tira ela de lá, e o resto da vila te deve uma.",
+      "A Mata Fechada tem dono: o Curupira. Ele não gosta de cobrador, mas também não gosta do Cramulhão. Se der pra conversar com os pés, melhor.",
+      "A Lagoa Preta secou quando a promessa secou. O Boitatá ficou louco de fome e de fogo. Cuidado com a névoa, filho.",
+      "O trono é dele, e a dívida é sua. Escolhe com o coração: quitar tudo, ou tomar o lugar. Reza forte e vai.",
+      "Sua bênção eu dou de graça: vida cheia a cada visita. Se errou o caminho dos talentos, eu rezo de novo — mas a fé tem preço."
+    ]
+  },
+  "ferreiro": {
+    "nome": "Seu Brandino",
+    "titulo": "Ferreiro",
+    "falas": [
+      "Chegou o cobrador! Aqui eu bato ferro e converso. Melhoro suas armas e roupas até +5, e ainda compro o que você não quer.",
+      "Trouxe três raro pra mim? Então fecha a Dívida do Velho: eu te dou um lendário à sua escolha e duzentas Cinzas no bolso. Ferro por ferro, osso por osso.",
+      "O Cramulhão era dono de fazenda, sabia? Primeiro a não pagar. Virou rei de chifre e cinza. Ironia tem preço de forja.",
+      "Lendário é peça que conta história. Se aparecer um, segura que vale ouro — quer dizer, vale Cinza.",
+      "Vai com fé, e leva o facão afiado. Ferro bem batido corta até dívida."
+    ]
+  },
+  "boticario": {
+    "nome": "Bento",
+    "titulo": "Boticário",
+    "falas": [
+      "Poção de vida, três por vez, trinta Cinzas cada. Cura trinta e cinco por cento da vida em dois segundo. Não é milagre, é química — e um pouco de reza.",
+      "O senhor desce muito? Compra poção. Morto não paga dívida, e cliente morto não volta.",
+      "Dizem que o Boitatá é feito de fogo que não apaga. Se eu fosse o senhor, levava poção e corria bastante.",
+      "O Cramulhão... credo. Meu avô dizia que ele chora fumaça de noite. Eu não saio da vila depois das seis.",
+      "Tá tudo fresquinho, feito hoje de manhã. A garrafa é reutilizada, o conteúdo não."
+    ]
+  },
+  "chefes": {
+    "mula_sem_cabeca": "A Mula-sem-Cabeça relincha sem boca. O fogo onde devia ser a cabeça cresce — e ela investe.",
+    "curupira": "\"Você anda pra frente, cobrador?\" — a mata fecha. \"Aqui quem cobra é o dono.\"",
+    "boitata": "O fundo da lagoa acende. Uma serpente de fogo se ergue, e o cheiro de brasa enche o ar.",
+    "cramulhao": "\"Chegou o meu pagamento.\" — O Cramulhão desce do trono de raiz. \"Só que dessa vez a conta tá no seu nome.\""
+  },
+  "cramulhao_derrota": "\"Você... também não vai pagar... né?\" — O Rei do Sertão vira cinza. No chão, um bilhete antigo: a primeira promessa, assinada pelo primeiro devedor. A dívida agora é sua para decidir.",
+  "final": {
+    "quitar": {
+      "titulo": "Quitar a Dívida",
+      "escolha": "Pagar a promessa com as próprias Cinzas. Devolder as almas e a chuva ao sertão.",
+      "texto": [
+        "Você risca o próprio nome do bilhete e paga a promessa inteira.",
+        "A cinza sobe do chão como fumaça de incenso, e a primeira chuva em quarenta anos cai em Almas Novas.",
+        "O povo dança na lama. Dona Santinha chora e benze a água.",
+        "Você segue estrada antes do sol nascer. A dívida acabou — e o sertão, essa vez, ficou devendo a você."
+      ]
+    },
+    "tomar": {
+      "titulo": "Tomar o Lugar",
+      "escolha": "Subir ao trono de chifres e ser o novo Rei do Sertão.",
+      "texto": [
+        "Você assina o nome dele no lugar do seu, e o trono de raiz aceita o sangue novo.",
+        "Chifres de cinza crescem na sua testa. A seca vira ordem, e a ordem vira lei.",
+        "Almas Novas paga a promessa de novo, agora pra você. A chuva volta quando você quiser.",
+        "Você é o novo Cramulhão. E todo ano, um devedor vai bater na sua porta."
+      ]
+    }
+  },
+  "notas": [
+    { "id": "n1", "area": "vila_seca", "titulo": "Bilhete da capela", "texto": "Ano 1 da promessa: a vila jurou procissão e oferenda ao padroeiro por chuva. Choveu. O padre anotou: 'O santo ouve.'" },
+    { "id": "n2", "area": "vila_seca", "titulo": "Carta de um coveiro", "texto": "Enterrei três esta semana. A Mula apareceu no dia em que o sino parou. O padre diz que é castigo. Eu digo que é cobrança." },
+    { "id": "n3", "area": "mata_fechada", "titulo": "Bilhete na casca", "texto": "Quem corta o meu pé, não acha o caminho. Quem anda pra trás, me acha. Eu não cobrava. Eu só protegia." },
+    { "id": "n4", "area": "mata_fechada", "titulo": "Bilhete de caçador", "texto": "O patrão mandou limpar a mata. Matamos bicho que não era bicho. O Curupira chorou, e debaixo do choro tinha raiva." },
+    { "id": "n5", "area": "lagoa_preta", "titulo": "Recado na barragem", "texto": "A promessa parou de ser paga quando o dono da fazenda disse que a seca era castigo dela, não dele. A água secou junto." },
+    { "id": "n6", "area": "lagoa_preta", "titulo": "Carta molhada", "texto": "A Iara canta a mesma coisa todo ano: 'paga o que deve'. Quem ouve, lembra de uma dívida que nem sabia que tinha." },
+    { "id": "n7", "area": "coracao", "titulo": "Bilhete do primeiro devedor", "texto": "Eu propus a promessa. Eu parei de pagar primeiro. Se o santo não existe, alguém tem que cobrar. Fui eu. Agora é a sua vez de escolher." },
+    { "id": "n8", "area": "coracao", "titulo": "Bilhete sem assinatura", "texto": "A dívida não morre com o devedor: só muda de nome. Assinado: o próximo." }
+  ],
+  "eventos": {
+    "altar": { "nome": "Altar do Padroeiro", "texto": "Um altar de pedra com uma vela que não apaga. Escolha uma bênção por 3 minutos." },
+    "cofre": { "nome": "Cofre Amaldiçoado", "texto": "Um baú acorrentado. Dizem que quem abre tem que aguentar três ondas do que tem dentro." },
+    "descanso": { "nome": "Ponto de Descanso", "texto": "Aqui você renasce se cair. Poções e vida são restauradas." }
+  },
+  "bencaos": [
+    { "id": "dano", "nome": "+15% Dano" },
+    { "id": "vida", "nome": "+15% Vida máxima" },
+    { "id": "resistencia", "nome": "+20% Resistência" }
+  ],
+  "créditos": {
+    "fontes": "Rye (Nicole Fally / Sorkin Type) e Bitter (Sol Matas), Google Fonts, SIL OFL 1.1.",
+    "icones": "Icons made by Lorc, Delapouite & contributors. Available on https://game-icons.net — CC BY 3.0.",
+    "arte": "Arte procedural gerada por código (Python/Pillow e Canvas 2D). Música e efeitos sintetizados por código. Código sob licença MIT. Documentação sob CC BY 4.0.",
+    "projeto": "Projeto independente, sem relação com Blizzard ou Diablo. Folclore brasileiro (domínio público cultural) com interpretação própria."
+  }
+}

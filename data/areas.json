@@ -1,0 +1,36 @@
+{
+  "areas": [
+    {
+      "id": "vila_seca", "nome": "Vila Seca", "sub": "Cemitério e capela em ruínas", "levels": [1, 5], "levelBase": 1,
+      "roomCount": [10, 12], "enemiesPerRoom": [3, 5], "size": 44,
+      "weights": { "corpo_seco": 5, "corvo": 3, "alma_penada": 3 },
+      "boss": "mula_sem_cabeca", "music": "vila_seca", "next": "mata_fechada",
+      "palette": { "floorA": "#3a2f26", "floorB": "#33291f", "wallTop": "#261e18", "wallSide": "#1a1512", "accent": "#c28a3a", "particle": "#c28a3a", "fog": "rgba(194,138,58,0.05)" },
+      "intro": "A capela de Almas Novas aponta pro céu como dedo de defunto. O cemitério é o quintal. Alguém anda entre as cruzes — e não é pra rezar."
+    },
+    {
+      "id": "mata_fechada", "nome": "Mata Fechada", "sub": "A floresta da Caipora", "levels": [6, 10], "levelBase": 6,
+      "roomCount": [11, 13], "enemiesPerRoom": [4, 6], "size": 48,
+      "weights": { "saci": 4, "curupira_jovem": 4, "cobra_grande": 3 },
+      "boss": "curupira", "music": "mata_fechada", "next": "lagoa_preta",
+      "palette": { "floorA": "#26301f", "floorB": "#1f281a", "wallTop": "#1b2417", "wallSide": "#12170f", "accent": "#7a9a3a", "particle": "#93a85e", "fog": "rgba(90,120,60,0.07)" },
+      "intro": "A mata fecha o caminho nas costas de quem entra. Aqui quem manda é o Curupira, e ele não gosta de gente que cobra."
+    },
+    {
+      "id": "lagoa_preta", "nome": "Lagoa Preta", "sub": "Rio, barragem e névoa", "levels": [11, 15], "levelBase": 11,
+      "roomCount": [11, 13], "enemiesPerRoom": [4, 7], "size": 52,
+      "weights": { "cabeca_agua": 3, "iara": 4, "lamparina": 3 },
+      "boss": "boitata", "music": "lagoa_preta", "next": "coracao",
+      "palette": { "floorA": "#1f2a33", "floorB": "#1a242c", "wallTop": "#16222a", "wallSide": "#101a20", "accent": "#4a8fa4", "particle": "#9ac0cc", "fog": "rgba(120,170,190,0.08)" },
+      "intro": "A água da barragem parou, mas a névoa não. Dizem que uma cobra de fogo dorme no fundo da lagoa — e que quem acorda ela não volta pra contar."
+    },
+    {
+      "id": "coracao", "nome": "Coração do Sertão", "sub": "Raízes, cinza e o Rei", "levels": [16, 18], "levelBase": 16,
+      "roomCount": [7, 9], "enemiesPerRoom": [4, 7], "size": 46,
+      "weights": { "raiz_viva": 4, "cinza_andante": 4, "cao_cinza": 4 },
+      "boss": "cramulhao", "music": "coracao", "next": null, "final": true,
+      "palette": { "floorA": "#2e1f1a", "floorB": "#261813", "wallTop": "#1e1310", "wallSide": "#120c0a", "accent": "#e0662a", "particle": "#e0662a", "fog": "rgba(224,102,42,0.07)" },
+      "intro": "No fundo do sertão a terra abre como uma boca. Raiz seca, cinza quente e um trono de chifres. O Cramulhão está esperando pela sua dívida."
+    }
+  ]
+}
